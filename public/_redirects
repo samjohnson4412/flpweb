@@ -32,3 +32,6 @@
 /impact                    /response                   301
 /donate                    /give/donate                301
 /volunteer                 /give/volunteer             301
+
+# A storm page that has been taken down. The homepage banner linked here.
+/response/isaias-2026      /response                   302
