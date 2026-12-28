@@ -1,11 +1,25 @@
 # Working agreements
 
+## Where the live site is
+
+**`floridalanternproject.org` is served by Framer, not by this repo.** This repo
+is the replacement site and is not live until the domain is cut over
+(`CLOUDFLARE.md`). Pushing here, `main` included, changes nothing visitors see.
+
+- A request to change "the site" usually means the live one: edit the Framer
+  project "Florida Lantern Project" and publish it there.
+- The two have drifted. Don't assume copy or facts in this repo match what is
+  live; check Framer.
+
+Delete this section at cutover.
+
 ## Branches
 
 **Push only to `claude/loving-albattani-qulm7g`.**
 
 Do not push to `main` unless Sam asks for it in that session. `main` is the
-branch Cloudflare deploys to production, and he controls when it moves.
+production branch for the Cloudflare build of this repo, which becomes the live
+site at cutover, and Sam controls when it moves.
 
 `main` will therefore fall behind this branch during normal work. That is
 expected, not drift to be helpfully corrected.
