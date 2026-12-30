@@ -8,8 +8,8 @@ is the replacement site and is not live until the domain is cut over
 
 - A request to change "the site" usually means the live one: edit the Framer
   project "Florida Lantern Project" and publish it there.
-- The two have drifted. Don't assume copy or facts in this repo match what is
-  live; check Framer.
+- This repo was matched to the live copy on 2026-12-30, with corrections. Later
+  Framer edits won't be here; check Framer before relying on a match.
 
 Delete this section at cutover.
 

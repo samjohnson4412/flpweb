@@ -1,4 +1,4 @@
-# Deploying to Cloudflare Pages
+# Deploying to Cloudflare Workers
 
 ## Build settings (Workers Builds)
 
@@ -19,14 +19,15 @@ comes from `wrangler.jsonc` in this repo instead.
 Node 22 is pinned by `.nvmrc`; no environment variable needed.
 
 `wrangler.jsonc` declares `assets.directory = "./dist"`, so the built site is
-served straight from Cloudflare's edge with no server code. Validate it locally
+served straight from Cloudflare's edge. Only `/api/*` runs code, for the forms.
+Validate it locally
 any time with:
 
 ```bash
 npm run build && npx wrangler deploy --dry-run
 ```
 
-It should report reading ~161 files from the assets directory.
+It should end with "--dry-run: exiting now" and no errors.
 
 ## First deploy
 
@@ -69,7 +70,7 @@ something up. Cancelling the subscription deletes the site.
 
 ## What deploys automatically
 
-- `public/_redirects` — the 109 legacy URL redirects. Workers static assets
+- `public/_redirects` — the old addresses. Workers static assets
   reads this file natively, same as Pages did; nothing to configure.
 - `dist/sitemap-index.xml` — submit it in Google Search Console after cutover.
 
@@ -87,10 +88,28 @@ done
 
 Each should return `301` and a sensible destination.
 
+## Form email (Resend)
+
+Until this is done every form tells visitors to call or email instead.
+
+1. Create a free account at resend.com and add the domain
+   `floridalanternproject.org`. Resend lists DNS records to add in Cloudflare.
+   Add only those, and don't change or delete the existing MX records: they
+   deliver FLP's own mail.
+2. Create an API key with sending access only.
+3. Add it to the Worker as a **secret** named `RESEND_API_KEY` (project,
+   Settings, Variables and Secrets), or `npx wrangler secret put RESEND_API_KEY`.
+   Never commit it.
+4. Submit each form once and check that all five arrive.
+
+`FORM_TO` and `FORM_FROM` are in `wrangler.jsonc`.
+
 ## Before cutover
 
-- [ ] Replace `CH#####` in `src/consts.ts` with the real registration number
-- [ ] Point the assistance form at a real handler (`src/pages/help/request.astro`)
-- [ ] Create the recurring plan in Givebutter and update the Lantern Keeper link
-- [ ] Add photos
-- [ ] Submit the sitemap to Google Search Console
+- [ ] Resend set up and all five forms tested on the preview address
+- [ ] Florida registration number in `src/consts.ts` (`CH#####`), if available
+- [ ] Privacy policy reviewed; set its date to the launch date
+- [ ] Copy anything still wanted out of Framer, including past form submissions
+- [ ] Mail records noted down before any DNS change
+- [ ] After: resubmit the sitemap in Google Search Console, remove the "Where
+      the live site is" section from `CLAUDE.md`, and keep Framer for two weeks

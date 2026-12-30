@@ -24,27 +24,16 @@ Every image shipped in this repo is listed here with its source and licence.
 | `public/brand/logo-full-white.png` | FLP, Google Drive `flp/Logo White (1).png` | Owned by FLP | Reversed lockup. |
 | `public/brand/icon-light.png`, `icon-dark.png` | Previous FLP website | Owned by FLP | Favicons, 64px. |
 | `public/brand/og-default.png` | Previous FLP website | Owned by FLP | Open Graph card. |
+| `src/assets/board/*.jpg` | Live Framer site, copied 2026-12-30 | Portraits FLP published of its own board. **Photographers not recorded** | Confirm who took each. |
+| `src/assets/sponsors/*.jpg` | Live Framer site, copied 2026-12-30 | Each business's own trademark, shown to thank them for a donation | Remove on request. **No written permissions on file.** |
+| Icons | `@phosphor-icons/core` | MIT | Drawn into the page at build time. |
 
 All source files are capped at 2000px and re-encoded at quality 84; Astro
 generates the responsive sizes at build time. Don't commit 5 MB originals.
 
 ## Video
 
-The three gala films are too large to ship from this repo — 464 MB, 354 MB and
-63 MB against a 25 MB per-file limit on Cloudflare static assets. Upload each
-to YouTube (unlisted is fine) and paste the ID into `src/data/videos.ts`. The
-`Video` component renders nothing until an id is present, so pages stay correct
-until then, and it uses a click-to-load facade so YouTube's scripts and cookies
-only load if someone actually presses play.
-
-| File in Drive `flp/` | Goes to | Key in videos.ts |
-| --- | --- | --- |
-| `2_The RoadToSafety.mp4` | `/response/milton-2024` | `roadToSafety` |
-| `3_Roofs.mp4` | `/help/recover` | `roofs` |
-| `5_Mayor.mp4` | `/about` | `mayor` |
-
-`1_` and `4_` from the gala running order (*From Lights to Lifelines* and
-*Guiding Families to Safety*) are not in the folder yet.
+Hosted on YouTube and embedded by id in the pages that use them.
 
 ## Still worth pulling from Drive
 
@@ -73,7 +62,8 @@ All owned by FLP, all in `FLP Media`:
 
 | File | Why |
 | --- | --- |
-| `flp/IMG_1043.jpeg` | **Two young children, faces clearly identifiable.** Needs written parental consent before it goes anywhere public. Strong photo; ask first. |
+| Cason Photography and WonderWorks sponsor images | On the Framer site these are photographs, not logos, and no licence is recorded. Both show as text until they supply a logo. |
+| `flp/IMG_1043.jpeg` | **Two young children, faces clearly identifiable.** Needs written parental consent before it goes anywhere public. Strong photo; ask first. The Framer Milton page shows a photo of two children captioned "shared with their family’s permission"; it was not carried over because no written consent is on file here. |
 | `flp/IMG_1044`, `IMG_1045`, `IMG_1047` | Screenshots of private thank-you messages from people FLP helped. No names shown, but they are private correspondence. Would be good content **if** the senders agree — worth asking, they are genuinely moving. |
 | `flp/IMG_0760.jpeg` | A screenshot of Sam's own Facebook post rather than a photograph. The drone images inside it are usable; the **FAA authorisation** it mentions is now stated on `/help/recover`. |
 | `flp/IMG_1018.jpeg` | Volunteer driving, gloved hand on the wheel. Usable, just not needed yet. |
@@ -85,20 +75,3 @@ outdoor event FLP hosted and photographed. That is ordinarily fine, and the
 image was already published on FLP's own channels. If anyone asks to be
 removed, replace the file rather than argue the point.
 
----
-
-## Planned images (placeholders live on the site)
-
-`PhotoPlaceholder` marks spots worth filling. Each renders a visible dashed
-frame naming the subject and where to get it, so nothing gets quietly filled
-with stock in a hurry. Replace with `<Figure>` and add the provenance above.
-
-| Where | Subject | Sourcing note |
-| --- | --- | --- |
-| `/` (stories) | A family and their pets arriving somewhere safe before landfall | **Shoot ourselves, with written permission.** Stock beside Peter's or Amy's real story reads as documentation of that story. |
-| `/partner` | A volunteer and a local pastor talking outside a church hall | Shoot at the first partner site, with permission. Never stock. |
-
-**Buying rule.** Atmospheric images — sky, weather, landscape, wide aerials —
-may be licensed stock, captioned as such. Anything that could read as a
-photograph of a specific family, beneficiary, or event we describe must be our
-own, with permission on file.
