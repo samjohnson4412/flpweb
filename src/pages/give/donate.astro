@@ -2,54 +2,24 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
+import More from '../../components/More.astro';
 import { ORG } from '../../consts';
 ---
-<BaseLayout
-  title="Make a Donation"
-  description="Donate to the Florida Lantern Project. A 501(c)(3) public charity, EIN 86-3574323."
->
-  <Hero
-    eyebrow="One-time gift"
-    title="Hurricane season doesn't wait for our fundraising calendar"
-    lede="Gifts made now are what's available when the next storm forms — not the next time we hold an event."
-  >
-    <p class="actions"><a class="btn" href={ORG.social.givebutter}>Donate now</a></p>
+<BaseLayout title="Make a Donation" description="Donate to the Florida Lantern Project. A 501(c)(3) public charity, EIN 86-3574323.">
+  <Hero crumb={{ href: '/give', label: 'Give' }} eyebrow="One-time gift" title="Help us stay ready for the next storm" lede="Gifts made between disasters give FLP resources that can be available when the next response begins.">
+    <div class="btns"><a class="btn" href={ORG.giveOnce}>Donate now</a></div>
   </Hero>
-
-  <Section title="What your gift does" seam={false}>
-    <p class="intro">
-      In 2024 we assisted more than 50 individuals and families through Hurricanes
-      Helene and Milton on an operating budget of nothing at all — hotel rooms
-      negotiated, a drone, volunteers, and partners who said yes.
-    </p>
-    <p>
-      That is not a sustainable way to run a disaster response, and it is why we
-      ask. Every dollar shortens the distance between a family calling and someone
-      being able to say yes.
-    </p>
-    <p><a href="/response">See what we did &rarr;</a></p>
+  <Section first eyebrow="Impact" title="What your gift does">
+    <div class="prose lede"><p>In 2024, FLP assisted more than 50 individuals and families through Hurricanes Helene and Milton with no operating budget. That response was possible because of donated lodging, volunteer labor, equipment, and partners willing to help.</p></div>
+    <div class="prose"><p>It also showed us why relying entirely on donated capacity is not sustainable. Financial support helps FLP respond more consistently when a family needs assistance.</p></div>
+    <More href="/response">See what we did</More>
   </Section>
-
-  <Section tone="surface" title="Giving monthly goes further">
-    <p>
-      If you're weighing a one-time gift against the same amount spread across a
-      year, the monthly version is materially more useful to us — it's the reserve
-      that lets us book a hotel room the night before landfall.
-    </p>
-    <p><a class="btn btn--ghost" href="/give/lantern-keeper">About Lantern Keepers</a></p>
+  <Section tone="paper" eyebrow="Lantern Keepers" title="Giving monthly helps us plan ahead">
+    <div class="prose lede"><p>If you are deciding between a one-time gift and spreading the same amount across the year, recurring support gives us a more predictable base for hurricane-season expenses.</p></div>
+    <div class="btns"><a class="btn btn--ghost" href="/give/lantern-keeper">About Lantern Keepers</a></div>
   </Section>
-
-  <Section title="Tax information">
-    <p>
-      {ORG.legalName} is a 501(c)(3) public charity. EIN <strong>{ORG.ein}</strong>.
-      Donations are tax-deductible to the extent allowed by law, and you'll receive
-      a receipt by email.
-    </p>
-    <p><a href="/about/transparency">Full transparency and financial information &rarr;</a></p>
+  <Section eyebrow="Receipts" title="Tax information">
+    <div class="prose"><p>{ORG.legalName} is a 501(c)(3) public charity. EIN {ORG.ein}. Donations are tax-deductible to the extent allowed by law, and you’ll receive a receipt by email.</p></div>
+    <More href="/about/transparency">Full transparency and financial information</More>
   </Section>
 </BaseLayout>
-
-<style>
-  .actions { margin-top: var(--space-md); }
-  .intro { font-size: var(--step-1); }
-</style>

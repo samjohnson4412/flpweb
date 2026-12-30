@@ -2,129 +2,48 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
-import Grid from '../../components/Grid.astro';
 import Card from '../../components/Card.astro';
-import Story from '../../components/Story.astro';
 import Figure from '../../components/Figure.astro';
-import connectivity from '../../assets/photos/mobile-connectivity.jpg';
+import Icon from '../../components/Icon.astro';
+import Quote from '../../components/Quote.astro';
+import Story from '../../components/Story.astro';
 import gusts from '../../assets/photos/wind-gust-forecast.jpg';
+import dish from '../../assets/photos/mobile-connectivity.jpg';
 ---
-<BaseLayout
-  title="During a Storm"
-  description="Evacuation and transportation assistance, pet-friendly emergency lodging, connectivity, and a storm support hotline."
->
-  <Hero
-    eyebrow="During a storm"
-    title="When leaving is the right call but not a simple one"
-    lede="Evacuation orders assume you have a car, somewhere to go, and nobody with you who complicates the trip. For a lot of families, none of that is true."
-  />
-
-  <Section seam={false}>
-    <p class="urgent">
-      <strong>If you are in immediate danger, call 911.</strong> Our hotline is a
-      non-emergency service.
-    </p>
-    <Grid>
-      <Card title="Emergency lodging" meta="Pets welcome">
-        <p>
-          Through hotel partnerships we place families in safe rooms ahead of
-          landfall. Before Milton we secured discounted Hilton rooms in Orlando
-          with breakfast and parking included, and placed more than 20 people.
-        </p>
-        <p><strong>Pets come too.</strong> That is not an exception we make; it is the point.</p>
-      </Card>
-      <Card title="Evacuation & transportation" meta="Including if you have no car">
-        <p>
-          If you have nowhere to go or no way to get there, we arrange it. For one
-          family that meant coordinating an unusually complicated ride for two
-          adults, two kids, two cats and a dog, over a hundred miles inland.
-        </p>
-      </Card>
-      <Card title="Storm support hotline" meta="Non-emergency">
-        <p>
-          Real-time forecasts, radar, shelter status, and answers to the specific
-          questions official hotlines can't take: what your zone means for you,
-          what to do about a cracked window, how to keep power to medical
-          equipment if you're staying.
-        </p>
-      </Card>
-      <Card title="Staying connected" meta="Free">
-        <p>
-          During Milton we provided free one-month unlimited talk and text plans
-          for eSIM-compatible phones, so families cut off from service could still
-          reach each other.
-        </p>
-      </Card>
-    </Grid>
+<BaseLayout title="During a Storm" description="Evacuation and transportation assistance, pet-friendly emergency lodging, connectivity, and a storm support hotline.">
+  <Hero crumb={{ href: '/help', label: 'Get Help' }} eyebrow="During a storm" title="Leaving is not always simple" lede="Evacuation orders do not solve every practical problem. You may not have a car, somewhere to stay, or a place that will accept your pets. We help work through those details." />
+  <Section first>
+    <div class="callout"><Icon name="warning" size={24} /><p><strong>If you are in immediate danger, call 911.</strong> Our hotline is a non-emergency service.</p></div>
+    <div class="grid grid--4">
+      <Card icon="bed" tag="Pets welcome" title="Emergency lodging"><p>We help families find safe lodging ahead of landfall, including options that accept pets. Before Milton, we secured discounted Hilton rooms in Orlando with breakfast and parking included and helped place more than 20 people.</p><p>Pets are part of the plan whenever possible.</p></Card>
+      <Card icon="car" tag="Including if you have no car" title="Evacuation & transportation"><p>If you have nowhere to go or no way to get there, we may be able to help coordinate transportation. In 2024, one request involved getting a mother, two children, two cats, and a dog more than 100 miles inland before Milton.</p></Card>
+      <Card icon="phone-call" tag="Non-emergency" title="Storm support hotline"><p>We help with questions about forecasts, evacuation zones, shelter information, pets, windows, medical equipment, and other practical concerns during a storm.</p></Card>
+      <Card icon="cell-signal-full" tag="Free" title="Staying connected"><p>During Milton, we provided free one-month talk-and-text plans for eSIM-compatible phones so people who lost service could stay in touch.</p></Card>
+    </div>
   </Section>
-
-  <Section title="What we're watching">
-    <Figure
-      src={gusts}
-      alt="A NOAA GFS model chart showing the maximum ten-metre wind gust swath across Florida for the next 108 hours, with the strongest core crossing the Gulf coast."
-      caption="Maximum wind gust swath, four days out from Milton. We read these so callers don't have to."
-    />
+  <Section tone="paper" eyebrow="Forecasting" title="What we’re watching">
+    <Figure src={gusts} alt="A NOAA GFS model chart showing the maximum ten-metre wind gust swath across Florida for the next 108 hours." caption="Maximum wind gust swath, four days out from Milton (NOAA GFS model, public domain). We use information like this to help explain what a storm may mean locally." sizes="(min-width: 1200px) 1136px, 100vw" />
   </Section>
-
-  <Section tone="surface" title="The questions we actually get">
-    <p class="lede-inline">
-      These came into the hotline during the 2024 storms. Not one of them has a
-      useful answer on a government website.
-    </p>
-    <ul class="quotes">
-      <li>“Can I still leave if I'm in Zone B?”</li>
-      <li>“My window is cracked. What do I do?”</li>
-      <li>“My daughter's on a ventilator, and I'm staying. How can I keep the power on?”</li>
-    </ul>
-    <Figure
-      src={connectivity}
-      alt="A satellite internet dish mounted on a roof rack above a vehicle, parked on a Florida residential street under broken cloud."
-      caption="Satellite uplink on the road. When the towers go down, the hotline still has to answer."
-      ratio="4 / 3"
-    />
-    <p>
-      Official guidance told one caller to seek a local public shelter. The
-      nearest one was thirty miles away and she had no car. Being technically
-      correct is not the same as being useful.
-    </p>
+  <Section eyebrow="The hotline" title="The questions we actually get" intro="These are the kinds of questions that came into the hotline during the 2024 storms. They often require more context than a general forecast or evacuation map can provide.">
+    <div class="split">
+      <div class="stack">
+        <Quote><p>Can I still leave if I’m in Zone B?</p></Quote>
+        <Quote><p>My window is cracked. What do I do?</p></Quote>
+        <Quote><p>My daughter’s on a ventilator, and I’m staying. How can I keep the power on?</p></Quote>
+        <p class="note note--lg">One caller was directed to a public shelter about 30 miles away but had no transportation. The official answer was technically available; the practical problem was getting there. That is the kind of gap we try to help solve.</p>
+      </div>
+      <Figure src={dish} alt="A satellite internet dish mounted on a roof rack above a vehicle, parked on a Florida residential street." caption="Satellite connectivity used while operating on the road." />
+    </div>
   </Section>
-
-  <Section title="Peter's story">
-    <Story name="Peter" context="Hurricane Milton · emergency lodging">
-      <p>
-        Forced to leave their dorm ahead of Milton, Peter had no family nearby to
-        call. The shelters wouldn't take their cat — their only companion. When
-        they contacted us, they said they were planning to ride out the storm in
-        their car.
-      </p>
-      <p>We could not let that happen. Through our Hilton partnership we placed
-        Peter and their cat in a safe hotel the same day.</p>
-      <blockquote>
-        Wonderful, wonderful people. My cat and I have only been able to safely
-        make it through Hurricane Milton because of the help given to us by this
-        organization. I cannot convey enough how above and beyond they've gone in
-        ensuring our safety.
-      </blockquote>
-    </Story>
-    <p class="more"><a class="btn" href="/help/request">Request assistance</a></p>
+  <Section tone="paper" eyebrow="Who we helped" title="Peter’s story">
+    <div class="narrow">
+      <Story name="Peter" context="Hurricane Milton · emergency lodging" icon="paw-print">
+        <p>Forced to leave their dorm ahead of Milton, Peter had no family nearby to call. The shelters they found would not take their cat, and Peter told us they were considering riding out the storm in their car.</p>
+        <p>We helped arrange a hotel room for Peter and their cat that same day.</p>
+        <blockquote>“Wonderful, wonderful people. My cat and I have only been able to safely make it through Hurricane Milton because of the help given to us by this organization. I cannot convey enough how above and beyond they’ve gone in ensuring our safety.”</blockquote>
+      </Story>
+    </div>
+    <div class="btns"><a class="btn" href="/help/request">Request assistance</a></div>
   </Section>
 </BaseLayout>
-
-<style>
-  .urgent {
-    background: rgba(215, 38, 56, 0.08);
-    border-left: 4px solid var(--flp-red-500);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--radius);
-    max-width: none;
-  }
-  .lede-inline { font-size: var(--step-1); }
-  .quotes { list-style: none; padding: 0; margin: var(--space-md) 0; display: grid; gap: var(--space-sm); }
-  .quotes li {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    border-left: 4px solid var(--color-accent);
-    padding-left: var(--space-sm);
-  }
-  .more { margin-top: var(--space-md); }
-</style>
+<style>.narrow { max-width: 760px; }</style>

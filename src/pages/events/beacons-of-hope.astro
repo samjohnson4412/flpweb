@@ -2,65 +2,30 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
+import More from '../../components/More.astro';
+import Stats from '../../components/Stats.astro';
 import { ORG } from '../../consts';
+const totals = [
+  { value: '$7,259', label: 'raised' },
+  { value: '~$9,000', label: 'cost to put on' },
+  { value: '49', label: 'supporters' },
+  { value: '54', label: 'auction items donated by 46 businesses' },
+];
 ---
-<BaseLayout
-  title="Beacons of Hope Gala"
-  description="Beacons of Hope is the Florida Lantern Project's annual fundraising gala and silent auction."
->
-  <Hero
-    eyebrow="Annual gala"
-    title="Beacons of Hope"
-    lede="An evening of food, stories, and a silent auction — named for the light show that started all of this."
-  />
-
-  <Section title="2025: A Culinary Journey Through Florida" seam={false}>
-    <p class="intro">
-      Our first gala was held on 7 June 2025 in downtown Tampa: seven courses,
-      each drawn from a chapter of Florida's history, told alongside the stories
-      of families we'd helped through Helene and Milton.
-    </p>
-    <p>
-      Guests heard from Peter, who evacuated a dorm with a cat no shelter would
-      take; from Maria, whose free roof inspection became an SBA loan; and from
-      Amy, who was hit by two hurricanes in nine days. Mayor Jane Castor recorded
-      a message recognizing grassroots disaster response.
-    </p>
-    <dl class="result">
-      <div><dt>Raised</dt><dd>$7,259</dd></div>
-      <div><dt>Supporters</dt><dd>49</dd></div>
-      <div><dt>Auction items donated</dt><dd>54, by 46 businesses</dd></div>
-    </dl>
-    <p class="note">
-      We publish what we raised rather than what we hoped to. The 2025 goal was
-      $50,000 and we did not come close to it — the evening was a better
-      relationship-builder than it was a fundraiser, which is useful to know
-      before planning the next one.
-    </p>
+<BaseLayout title="Beacons of Hope Gala" description="Beacons of Hope is the Florida Lantern Project’s fundraising gala and silent auction.">
+  <Hero crumb={{ href: '/events', label: 'Events' }} eyebrow="Gala" title="Beacons of Hope" lede="An evening of food, stories, and a silent auction—named for the light show that started the organization." />
+  <Section first eyebrow="June 7, 2025" title="2025: A Culinary Journey Through Florida">
+    <div class="prose lede"><p>Our first gala was held June 7, 2025, in downtown Tampa. The seven-course dinner traced chapters of Florida history alongside stories from families FLP helped during Hurricanes Helene and Milton.</p></div>
+    <div class="prose"><p>Guests heard Peter’s story of evacuating a dorm with a cat no shelter would take; Maria’s experience navigating roof damage and an SBA disaster loan; and Amy’s story of facing two hurricanes 13 days apart with two children and three pets. Tampa Mayor Jane Castor also recorded a message recognizing grassroots disaster response.</p></div>
+    <Stats items={totals} />
+    <p class="note note--lg">The first gala did not reach its fundraising goal and cost more than it raised, but it brought together supporters and businesses who continue to make FLP’s work possible. We are grateful to everyone who participated.</p>
+    <More href="/news/2025-beacons-of-hope-results">Read the recap</More>
   </Section>
-
-  <Section tone="surface" title="Thank you to our sponsors">
-    <p>
-      Forty-six Florida businesses donated goods, experiences, and services to the
-      2025 auction — with particular thanks to Xtreme Juice, Total Wine &amp; More,
-      and the Tampa Bay Lightning.
-    </p>
-    <p><a class="btn btn--ghost" href="/sponsors">See every sponsor</a></p>
+  <Section tone="paper" eyebrow="Gratitude" title="Thank you to our sponsors">
+    <div class="prose lede"><p>Forty-six Florida businesses donated goods, experiences, and services to the 2025 silent auction, including Xtreme Juice, Total Wine & More, and the Tampa Bay Lightning.</p></div>
+    <div class="btns"><a class="btn btn--ghost" href="/sponsors">See every sponsor</a></div>
   </Section>
-
-  <Section title="2026">
-    <p>
-      Dates for the next Beacons of Hope haven't been set.
-      <a href={`mailto:${ORG.email}?subject=Beacons%20of%20Hope`}>Let us know</a>
-      if you'd like to sponsor it, donate an auction item, or hear when tickets open.
-    </p>
+  <Section eyebrow="Next" title="The next gala">
+    <div class="prose"><p>Dates for the next Beacons of Hope haven’t been set. <a href={`mailto:${ORG.email}?subject=Beacons%20of%20Hope`}>Let us know</a> if you are interested in sponsoring the event, donating an auction item, or hearing when tickets become available.</p></div>
   </Section>
 </BaseLayout>
-
-<style>
-  .intro { font-size: var(--step-1); }
-  .result { display: grid; gap: 0; margin: var(--space-md) 0; max-width: 34rem; }
-  .result > div { display: grid; grid-template-columns: 1fr auto; padding: 0.7rem 0; border-bottom: 1px solid var(--color-border); }
-  dt { font-weight: 700; } dd { margin: 0; font-family: var(--font-display); font-size: var(--step-1); }
-  .note { font-size: var(--step--1); color: var(--color-text-muted); max-width: var(--measure); }
-</style>

@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { BOARD } from '../consts';
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/board/*.jpg', { eager: true });
+const photo = (slug: string) => photos[`../assets/board/${slug}.jpg`]?.default;
+---
+<ul class="grid grid--4 board">
+  {BOARD.map((m) => (
+    <li>
+      {photo(m.slug) && <Image src={photo(m.slug)!} alt={m.name} width={400} height={450} fit="cover" />}
+      <div><h4>{m.name}</h4><p class="small">{m.role}</p></div>
+    </li>
+  ))}
+</ul>
+<style>
+  .board { list-style: none; padding: 0; }
+  li { background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+  li :global(img) { width: 100%; aspect-ratio: 8 / 9; object-fit: cover; }
+  li div { padding: 16px 20px; }
+</style>

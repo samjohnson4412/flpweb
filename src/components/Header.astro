@@ -1,67 +1,47 @@
 ---
-import { NAV, NAV_CTA, ORG } from '../consts';
-const { pathname } = Astro.url;
-const isCurrent = (href: string) =>
-  href === '/' ? pathname === '/' : pathname.startsWith(href);
+import { NAV, NAV_CTA, ORG, cleanPath } from '../consts';
+import Icon from './Icon.astro';
+const pathname = cleanPath(Astro.url.pathname);
+const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined);
 ---
-
 <header class="site-header">
   <div class="wrap bar">
-    <a href="/" class="brand" aria-label={`${ORG.name} — home`}>
-      <img src="/brand/logo-full-white.png" alt={ORG.name} width="1200" height="475" />
-    </a>
-
-    <nav aria-label="Main">
+    <a href="/" class="brand"><img src="/brand/logo-full-white.png" alt={`${ORG.name} home`} width="1200" height="475" /></a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <Icon name="list" size={30} class="open" /><Icon name="x" size={30} class="close" />
+    </button>
+    <nav id="nav" aria-label="Main">
       <ul>
-        {NAV.map((item) => (
-          <li>
-            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))}
+        {NAV.map((i) => <li><a class="item" href={i.href} aria-current={current(i.href)}>{i.label}</a></li>)}
         <li><a class="btn" href={NAV_CTA.href}>{NAV_CTA.label}</a></li>
       </ul>
     </nav>
   </div>
 </header>
-
 <style>
-  .site-header {
-    background: var(--flp-navy-900);
-    color: var(--flp-white);
-    position: sticky;
-    top: 0;
-    z-index: 50;
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--navy-900); color: var(--white); border-bottom: 1px solid var(--rule-on-dark); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 76px; }
+  .brand img { width: auto; height: 50px; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+  .item { font: 500 0.9375rem/1 var(--font-display); color: rgb(255 255 255 / 0.88); text-decoration: none; padding-block: 10px; transition: color 0.2s; }
+  .item:hover, .item[aria-current] { color: var(--gold-light); }
+  .toggle { display: none; padding: 8px; margin-right: -8px; background: none; border: 0; color: inherit; cursor: pointer; }
+  .toggle :global(.close), .toggle[aria-expanded='true'] :global(.open) { display: none; }
+  .toggle[aria-expanded='true'] :global(.close) { display: block; }
+  @media (max-width: 1023px) {
+    :global(.js) .toggle { display: block; }
+    nav { width: 100%; padding-block: 8px 24px; }
+    :global(.js) .toggle:not([aria-expanded='true']) + nav { display: none; }
+    :global(.js) nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+    :global(.js) .item { display: block; padding-block: 16px; font-size: 1.125rem; border-bottom: 1px solid var(--rule-on-dark); }
+    :global(.js) nav .btn { margin-top: 20px; width: 100%; }
   }
-  .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding-block: var(--space-sm);
-  }
-  .brand { display: inline-flex; text-decoration: none; }
-  /* Lockup is 1200x475; cap by height so it scales predictably. */
-  .brand img { width: auto; height: 46px; }
-  @media (max-width: 600px) {
-    .brand img { height: 38px; }
-  }
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-sm);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  nav a {
-    text-decoration: none;
-    font-family: var(--font-display);
-    font-size: var(--step--1);
-    letter-spacing: 0.02em;
-  }
-  nav a[aria-current='page'] { color: var(--color-accent); }
 </style>
+<script>
+  const t = document.querySelector<HTMLButtonElement>('.toggle')!;
+  const set = (open: boolean) => t.setAttribute('aria-expanded', String(open));
+  t.addEventListener('click', () => set(t.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && t.getAttribute('aria-expanded') === 'true') { set(false); t.focus(); }
+  });
+</script>

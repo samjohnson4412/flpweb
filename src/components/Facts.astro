@@ -1,0 +1,12 @@
+---
+/** Label/value table. Rows come in as <dt>/<dd> pairs wrapped in a <div>. */
+---
+<dl class="facts prose"><slot /></dl>
+<style>
+  .facts { display: block; max-width: 860px; background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+  .facts > :global(div) { display: grid; gap: 4px 24px; padding: 15px 24px; border-top: 1px solid var(--rule); }
+  .facts > :global(div:first-child) { border-top: 0; }
+  .facts :global(dt) { font: 600 0.8125rem/1.4 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); padding-top: 4px; }
+  .facts :global(dd) { overflow-wrap: anywhere; }
+  @media (min-width: 640px) { .facts > :global(div) { grid-template-columns: 200px 1fr; } }
+</style>

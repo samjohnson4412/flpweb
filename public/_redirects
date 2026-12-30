@@ -1,37 +1,50 @@
-# Cloudflare Pages redirects — preserve every URL the Framer site published.
-# Order matters: first match wins.
+# Old addresses from the Framer site and earlier. Order matters: first match wins.
 
-# Sponsor pages lived at two paths on the old site (~48 duplicate pages).
-# /sponsors/ is now canonical.
-/about/impact/*            /sponsors/:splat            301
+# Campaign and print links
+/auction                     /events/beacons-of-hope   301
+/tickets                     /events/beacons-of-hope   301
+/lanternkeeper               /give/lantern-keeper      301
+/donate                      /give/donate              301
+/volunteer                   /give/volunteer           301
+/supplies                    /give/supplies            301
 
-# Lanterns for Jamaica has concluded; the campaign is archived, not deleted.
-# These URLs are in printed material and social posts.
-/jamaica                   /response/melissa-2025      301
-/jamaica/adopt             /response/melissa-2025      301
-/jamaica/host              /response/melissa-2025      301
-/blog/hurricane-melissa            /response/melissa-2025  301
-/blog/hurricane-melissa-drive      /response/melissa-2025  301
-/blog/jamaica-schools              /response/melissa-2025  301
+# Sponsors
+/about/impact                /sponsors                 301
+/about/impact/*              /sponsors/:splat          301
+/sponsors/bradfort-portraits /sponsors/bradford-portraits 301
+/sponsors/this-could-be-you  /give/sponsor             301
+/sponsors/education-for-all  /sponsors                 301
 
-# Blog became News.
-/blog                      /news                       301
-/blog/*                    /news                       301
+# Lanterns for Jamaica concluded; these are in printed material
+/jamaica                     /response/melissa-2025    301
+/jamaica/*                   /response/melissa-2025    301
+/blog/hurricane-melissa      /response/melissa-2025    301
+/blog/hurricane-melissa-drive /response/melissa-2025   301
+/blog/jamaica-schools        /response/melissa-2025    301
 
-# Two old "sponsor" URLs were never real sponsors: a call-to-action placeholder
-# and a cause page. Point them somewhere useful rather than 404.
-/sponsors/this-could-be-you   /give/sponsor            301
-/sponsors/education-for-all   /sponsors                301
+# The blog became News
+/blog                        /news                     301
+/blog/beacons-of-hope-2025-results /news/2025-beacons-of-hope-results 301
+/blog/*                      /news                     301
 
-# Gala sponsors page folded into the event page.
-/gala/sponsors             /events/beacons-of-hope     301
-/gala                      /events/beacons-of-hope     301
+# Gala
+/gala                        /events/beacons-of-hope   301
+/gala/*                      /events/beacons-of-hope   301
 
-# Old nav labels people may have bookmarked.
-/about-us                  /about                      301
-/impact                    /response                   301
-/donate                    /give/donate                301
-/volunteer                 /give/volunteer             301
+# Older page structure
+/programs                    /help                     301
+/programs/preparedness       /help/prepare             301
+/programs/response           /help/during              301
+/programs/recovery           /help/recover             301
+/involved                    /give                     301
+/involved/volunteer          /give/volunteer           301
+/involved/network            /partner                  301
+/involved/ambassador         /give                     301
+/about/story                 /about                    301
+/about/mission               /about                    301
+/about/leadership            /about                    301
+/about-us                    /about                    301
+/impact                      /response                 301
 
-# A storm page that has been taken down. The homepage banner linked here.
-/response/isaias-2026      /response                   302
+# A storm page that has been taken down
+/response/isaias-2026        /response                 302

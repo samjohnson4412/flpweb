@@ -2,22 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import Grid from '../components/Grid.astro';
 import Card from '../components/Card.astro';
 ---
-<BaseLayout title="Page Not Found" description="That page doesn't exist.">
-  <Hero
-    title="We can't find that page"
-    lede="We rebuilt this site in 2026 and some addresses moved. Here's where things live now."
-  />
-  <Section seam={false}>
-    <Grid>
-      <Card title="Get help" href="/help" meta="Before, during, after" />
-      <Card title="Our storm response" href="/response" meta="Helene, Milton, Melissa" />
-      <Card title="Give" href="/give" meta="Five ways to help" />
-      <Card title="Our sponsors" href="/sponsors" meta="46 businesses" />
-      <Card title="About us" href="/about" meta="The story" />
-      <Card title="Contact" href="/contact" meta="Reach a person" />
-    </Grid>
+<BaseLayout title="Page not found" description="That page doesn’t exist or has moved." noindex>
+  <Hero eyebrow="Page not found" title="We can’t find that page" lede="It may have moved. Here is where most people are headed." />
+  <Section first>
+    <div class="grid">
+      <Card icon="lifebuoy" title="Get help" href="/help" cta="Go" />
+      <Card icon="hurricane" title="Our storm response" href="/response" cta="Go" />
+      <Card icon="lighthouse" title="Give" href="/give" cta="Go" />
+      <Card icon="calendar-star" title="Events" href="/events" cta="Go" />
+      <Card icon="users-three" title="About us" href="/about" cta="Go" />
+      <Card icon="envelope" title="Contact" href="/contact" cta="Go" />
+    </div>
   </Section>
 </BaseLayout>

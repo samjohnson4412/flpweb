@@ -9,16 +9,22 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "esbuild src/worker/index.ts --bundle --format=esm --outfile=.test/worker.mjs --log-level=warning && node --test",
+    "verify": "astro check && npm test && astro build && wrangler deploy --dry-run"
   },
   "dependencies": {
     "@astrojs/check": "0.9.10",
     "@astrojs/sitemap": "3.7.4",
+    "@fontsource/lato": "^6.0.1",
+    "@fontsource/outfit": "^6.0.0",
+    "@phosphor-icons/core": "^2.1.1",
     "astro": "5.18.2",
     "sharp": "^0.35.4",
     "typescript": "5.9.3"
   },
   "devDependencies": {
+    "esbuild": "^0.27.7",
     "wrangler": "^4.131.1"
   }
 }

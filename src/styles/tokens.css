@@ -1,59 +1,41 @@
 /*
  * Florida Lantern Project — design tokens
  *
- * Palette and type sampled from the live Framer site (Sept 2026) so the
- * rebuild keeps the brand recognizable. Adjust here, not in components.
+ * Values are taken from the Framer project's own colour and text styles
+ * (Dec 2026), so this site matches the one it replaces. Adjust here, not in
+ * components.
  */
-
 :root {
-  /* Core brand */
-  --flp-navy-900: #11112d; /* deepest navy — hero + footer grounds */
-  --flp-navy-700: #1e3a5f; /* mid navy — section grounds, headings */
-  --flp-amber-500: #e6a400; /* primary accent — the "lantern" gold */
-  --flp-amber-300: #ffcf4e; /* lighter gold — highlights, hover */
-  --flp-cream-100: #f1ece8; /* warm off-white page ground */
-  --flp-red-500: #d72638; /* urgent/alert only — active disaster banners */
+  --navy-900: #11112d;
+  --navy-700: #1e3a5f;
+  --gold: #e6a400;
+  --gold-light: #ffcf4e;
+  --gold-deep: #8f6200; /* gold that passes contrast as text on light */
+  --cream: #f1ece8;
+  --paper: #fbf9f7;
+  --white: #fff;
+  --ink-muted: #5f5e6d;
+  --rule: rgb(17 17 45 / 0.12);
+  --on-dark-muted: rgb(255 255 255 / 0.78);
+  --rule-on-dark: rgb(255 255 255 / 0.14);
+  --alert: #d72638;
 
-  /* Neutrals */
-  --flp-ink: #11112d;
-  --flp-ink-muted: #5f5e6d;
-  --flp-rule: #e0e0e0;
-  --flp-white: #ffffff;
-
-  /* Semantic */
-  --color-bg: var(--flp-cream-100);
-  --color-surface: var(--flp-white);
-  --color-text: var(--flp-ink);
-  --color-text-muted: var(--flp-ink-muted);
-  --color-accent: var(--flp-amber-500);
-  --color-accent-hover: var(--flp-amber-300);
-  --color-border: var(--flp-rule);
-
-  /* Type — Outfit for display, Lato for body (matches current site) */
   --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
-  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
-  --step-3: clamp(1.85rem, 1.55rem + 1.6vw, 2.6rem);
-  --step-4: clamp(2.2rem, 1.7rem + 2.6vw, 3.5rem);
+  --h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+  --display: clamp(2.5rem, 1.7rem + 3.3vw, 4rem);
+  --h2: clamp(1.75rem, 1.45rem + 1.25vw, 2.5rem);
+  --h3: clamp(1.25rem, 1.2rem + 0.2vw, 1.375rem);
+  --lede: clamp(1.125rem, 1.05rem + 0.33vw, 1.3125rem);
+  --body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --small: 0.875rem;
 
-  /* Display type. Outfit at 700 read as shouty at hero sizes; 500 keeps the
-     geometry without the weight. Tracking eases off rather than tightening. */
-  --display-weight: 500;
-  --display-weight-strong: 600;
-  --display-tracking: -0.005em;
+  --radius: 12px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --section: clamp(56px, 8vw, 96px);
+  --wrap: 1136px;
+  --measure: 720px;
 
-  /* Space + shape */
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: 4rem;
-  --space-xl: 6rem;
-  --radius: 10px;
-  --measure: 64ch;        /* body copy */
-  --measure-display: 26ch; /* headings — keeps them from outrunning the prose */
-  --wrap: 1180px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }

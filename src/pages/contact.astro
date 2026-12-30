@@ -2,69 +2,31 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import Grid from '../components/Grid.astro';
 import Card from '../components/Card.astro';
+import Form from '../components/Form.astro';
 import { ORG } from '../consts';
 ---
 <BaseLayout title="Contact" description="Contact the Florida Lantern Project in Tampa — request assistance, volunteer, sponsor, or ask about press.">
-  <Hero eyebrow="Contact" title="Get in touch" lede="We're a small team. Email usually reaches a decision-maker directly." />
-
-  <Section seam={false}>
-    <div class="cols">
-      <div>
-        <h2>Direct</h2>
-        <address>
-          <a href={`mailto:${ORG.email}`}>{ORG.email}</a><br />
-          <a href={`tel:${ORG.phoneHref}`}>{ORG.phone}</a><br /><br />
-          {ORG.legalName}<br />
-          {ORG.address.street}<br />
-          {ORG.address.city}, {ORG.address.region} {ORG.address.postalCode}
-        </address>
-        <p class="social">
-          <a href={ORG.social.facebook} rel="noopener">Facebook</a> ·
-          <a href={ORG.social.instagram} rel="noopener">Instagram</a>
-        </p>
-      </div>
-      <div>
-        <h2>Urgent</h2>
-        <p class="urgent"><strong>If you are in immediate danger, call 911.</strong></p>
-        <p>
-          To request assistance during or after a storm, use
-          <a href="/help/request">the assistance request page</a> — it's the
-          fastest route to someone who can act.
-        </p>
-      </div>
+  <Hero eyebrow="Contact" title="Get in touch" lede="We’re a small organization, so email usually reaches someone directly involved in the work." />
+  <Section first eyebrow="Reach us" title="Direct">
+    <div class="grid">
+      <Card icon="envelope" tag="Email and phone"><p><a class="link" href={`mailto:${ORG.email}`}>{ORG.email}</a></p><p><a class="link" href={`tel:${ORG.phoneHref}`}>{ORG.phone}</a></p></Card>
+      <Card icon="map-pin" tag="Mailing address" title={ORG.legalName}><p>{ORG.address.street}, {ORG.address.city}, {ORG.address.region} {ORG.address.postalCode}</p></Card>
+      <Card icon="warning" tag="Urgent" title="In immediate danger? Call 911."><p>We are not an emergency service. To request assistance during or after a storm, use <a class="link" href="/help/request">the assistance request page</a>. It is the easiest way for us to track and respond to your request.</p></Card>
+    </div>
+    <p class="small">Follow along on <a class="link" href={ORG.social.facebook}>Facebook</a> and <a class="link" href={ORG.social.instagram}>Instagram</a>.</p>
+  </Section>
+  <Section tone="paper" eyebrow="Point me in the right direction" title="What are you getting in touch about?">
+    <div class="grid">
+      <Card icon="lifebuoy" tag="Assistance" title="I need help" href="/help/request" cta="Go" />
+      <Card icon="hand-heart" tag="Volunteer" title="I want to volunteer" href="/give/volunteer" cta="Go" />
+      <Card icon="buildings" tag="Sponsorship" title="My business wants to sponsor" href="/give/sponsor" cta="Go" />
+      <Card icon="microphone" tag="Press" title="I’m a journalist" href="/about/press" cta="Go" />
+      <Card icon="users-three" tag="Governance" title="I’m interested in board service" href="/give/board" cta="Go" />
+      <Card icon="file-text" tag="Due diligence" title="I need organizational documents" href="/about/transparency" cta="Go" />
     </div>
   </Section>
-
-  <Section tone="surface" title="What are you getting in touch about?">
-    <Grid>
-      <Card title="I need help" href="/help/request" meta="Assistance" />
-      <Card title="I want to volunteer" href="/give/volunteer" meta="Volunteer" />
-      <Card title="My business wants to sponsor" href="/give/sponsor" meta="Sponsorship" />
-      <Card title="I'm a journalist" href="/about/press" meta="Press" />
-      <Card title="I want to join the board" href="/give/board" meta="Governance" />
-      <Card title="I want your filings" href="/about/transparency" meta="Due diligence" />
-    </Grid>
-  </Section>
-
-  <Section title="Stay in touch">
-    <p>
-      {/* TODO(sam): wire to Givebutter's list. Note it hasn't been mailed in
-          ~15 months, so warm it up before any bulk send — see docs/STRATEGY.md 6c. */}
-      We write occasionally — storm preparedness ahead of the season, what we did
-      afterwards, and news about the light show's return. Never more than monthly.
-    </p>
-    <p>
-      <a class="btn" href={`mailto:${ORG.email}?subject=Add%20me%20to%20the%20list`}>Join the list</a>
-    </p>
+  <Section id="newsletter" eyebrow="Newsletter" title="Stay in touch" intro="We send occasional updates about storm preparedness, what FLP is doing after disasters, and news about the light show. Never more than once a month.">
+    <div><Form form="newsletter" /></div>
   </Section>
 </BaseLayout>
-
-<style>
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md); }
-  h2 { font-size: var(--step-1); }
-  address { font-style: normal; line-height: 1.8; }
-  .social { margin-top: var(--space-sm); }
-  .urgent { background: rgba(215,38,56,0.08); border-left: 4px solid var(--flp-red-500); padding: var(--space-sm) var(--space-md); border-radius: var(--radius); }
-</style>

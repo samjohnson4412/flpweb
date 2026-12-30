@@ -3,115 +3,65 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
 import Figure from '../../components/Figure.astro';
-import lightShow from '../../assets/photos/light-show-crowd.jpg';
+import Form from '../../components/Form.astro';
+import More from '../../components/More.astro';
+import Quote from '../../components/Quote.astro';
+import Stats from '../../components/Stats.astro';
+import Video from '../../components/Video.astro';
+import crowd from '../../assets/photos/light-show-crowd.jpg';
+import house from '../../assets/photos/light-show-halloween.jpg';
 import audience from '../../assets/photos/light-show-audience.jpg';
-import halloween from '../../assets/photos/light-show-halloween.jpg';
 import { ORG } from '../../consts';
+const help = `mailto:${ORG.email}?subject=Lanterns%20of%20Hope`;
+const totals = [
+  { value: '20,000+', label: 'visitors across the show’s lifetime' },
+  { value: '~$50,000', label: 'raised for local charities' },
+  { value: '500+', label: 'people on peak nights' },
+  { value: 'NBC', label: 'Nightly News coverage' },
+];
 ---
-<BaseLayout
-  title="Lanterns of Hope"
-  description="The Sylvan Ramble light show is coming back as Lanterns of Hope — a holiday fundraiser where sponsored lanterns fund storm recovery."
->
-  <Hero
-    eyebrow="In development"
-    title="Lanterns of Hope"
-    lede="The light show is coming back. This time the lights pay for hotel rooms in October."
-  />
-
-  <Section title="What it was" seam={false}>
-    <p class="intro">
-      From 2015 to 2023, a front yard on Sylvan Ramble Street in South Tampa ran
-      one of the largest synchronized light shows in the region — thousands of
-      individually controllable lights, flame effects, water, smoke, all
-      choreographed to music across a twenty-minute show, for Halloween and again
-      at Christmas.
-    </p>
-    <Figure
-      src={lightShow}
-      alt="Neighbours gathered in the street watching the Sylvan Ramble Lights display, the house behind them lit in green and purple."
-      caption="A typical night on Sylvan Ramble Street."
-      priority={true}
-    />
-    <ul class="totals">
-      <li><strong>20,000+</strong><span>visitors across the show's lifetime</span></li>
-      <li><strong>~$50,000</strong><span>raised for local charities</span></li>
-      <li><strong>500+</strong><span>people on peak nights</span></li>
-      <li><strong>NBC</strong><span>Nightly News coverage</span></li>
-    </ul>
-    <Figure
-      src={halloween}
-      size="wide"
-      alt="The Sylvan Ramble house at night under an orange Halloween lighting scheme, with illuminated ghost figures across the front garden."
-      caption="The Halloween show. Two seasons a year, choreographed to music."
-    />
-    <p>
-      Every dollar went to other organizations — including Clothes To Kids, who
-      turned more than $9,000 into over 180 weekly wardrobes for children, and
-      Where Love Grows, who received $9,014.45 toward fighting child hunger.
-    </p>
-    <p><a href="/about/press">The press coverage &rarr;</a></p>
-  </Section>
-
-  <Section title="The audience it built">
-    <Figure
-      src={audience}
-      alt="A large crowd seated and standing on a lawn under oak trees, watching the light show at dusk."
-      caption="Families arrived early and stayed. This is the audience Lanterns of Hope starts from."
-    />
-  </Section>
-
-  <Section title="What people said" tone="surface">
-    <div class="quotes">
-      <blockquote>
-        <p>We have been bringing our little boy since he was 3 and he asks every year. You make the holidays special for so many.</p>
-        <cite>Neil and Kim Lamis</cite>
-      </blockquote>
-      <blockquote>
-        <p>Ingenious! Best and most creative light show. Extremely well organized. Handicap welcomed. Great for the young and the older audience.</p>
-        <cite>Google review</cite>
-      </blockquote>
-      <blockquote>
-        <p>This became a family tradition of ours for years. So thankful for the show, donations and good spirits!</p>
-        <cite>Michelle Leigh</cite>
-      </blockquote>
+<BaseLayout title="Lanterns of Hope" description="Our plan to bring back the Sylvan Ramble light show as Lanterns of Hope — a holiday fundraiser where sponsored lanterns fund storm recovery.">
+  <Hero crumb={{ href: '/events', label: 'Events' }} eyebrow="In development" title="Lanterns of Hope" lede="We’re working to bring the light show back, this time as a fundraiser for storm recovery." image={crowd}>
+    <div class="btns"><a class="btn" href={help}>Help bring it back</a><a class="btn btn--ghost" href="#list">Be told first</a></div>
+  </Hero>
+  <Section first eyebrow="2015–2023" title="What it was">
+    <div class="prose">
+      <p>From 2015 to 2023, a front yard on Sylvan Ramble Street in South Tampa hosted a synchronized holiday light show with thousands of individually controllable lights, flame, water, and smoke effects choreographed to music. Shows ran for Halloween and Christmas.</p>
+      <p>Early on, the yard also hosted a haunted house. About 300 people came through on one Halloween night.</p>
+    </div>
+    <Stats items={totals} />
+    <div class="split">
+      <div class="stack">
+        <div class="prose"><p>Nearly every dollar raised went to other organizations—including more than $9,000 to Clothes To Kids, which provided more than 180 weekly wardrobes for children, and $9,014.45 to Where Love Grows to help fight child hunger.</p></div>
+        <More href="/about/press">The press coverage</More>
+      </div>
+      <Figure src={house} alt="The Sylvan Ramble house at night under an orange Halloween lighting scheme, with illuminated ghost figures across the front garden." caption="The Halloween show. Two seasons a year, choreographed to music." />
+    </div>
+    <h3>See it for yourself</h3>
+    <div class="split split--start">
+      <Video id="r85wGb1Gd5k" title="Auld Lang Syne, Christmas 2021" caption="Auld Lang Syne, Christmas 2021." />
+      <Video id="kBj9H1q3cAw" title="Holly Jolly Christmas" caption="Holly Jolly Christmas, set to Michael Bublé." />
     </div>
   </Section>
-
-  <Section title="What it's becoming">
-    <p class="intro">
-      Lanterns of Hope takes the same idea and points it at our own work: a
-      holiday display where <strong>sponsored lanterns</strong> light the way and
-      fund storm recovery for Florida families.
-    </p>
-    <p>
-      The show outgrew a residential street, so this one needs a venue, sponsors,
-      and a crew. If you want a hand in bringing it back — as a host site, a
-      sponsor, or a volunteer who knows their way around a controller — now is
-      the moment to say so.
-    </p>
-    <p>
-      <a class="btn" href={`mailto:${ORG.email}?subject=Lanterns%20of%20Hope`}>Help bring it back</a>
-      <a class="btn btn--ghost" href="/give/volunteer">Volunteer</a>
-    </p>
+  <Section tone="paper" eyebrow="The audience" title="The audience it built">
+    <Figure src={audience} alt="A large crowd seated and standing on a lawn under oak trees, watching the light show at dusk." caption="Families came back year after year. Lanterns of Hope would build on that community." sizes="(min-width: 1200px) 1136px, 100vw" />
   </Section>
-
-  <Section tone="surface" title="Be told first">
-    <p>
-      If you came to the light show and want to know when it returns, we'll write
-      to you — and only about this, unless you tell us otherwise.
-    </p>
-    <p><a class="btn btn--ghost" href="/contact">Join the list</a></p>
+  <Section eyebrow="In their words" title="What people said">
+    <div class="grid">
+      <Quote><p>“We have been bringing our little boy since he was 3 and he asks every year. You make the holidays special for so many.”</p><p class="small">— Neil and Kim L.</p></Quote>
+      <Quote><p>“Ingenious! Best and most creative light show. Extremely well organized. Handicap welcomed. Great for the young and the older audience.”</p><p class="small">— Google review</p></Quote>
+      <Quote><p>“This became a family tradition of ours for years. So thankful for the show, donations and good spirits!”</p><p class="small">— Michelle L.</p></Quote>
+    </div>
+  </Section>
+  <Section tone="paper" eyebrow="What’s next" title="What it’s becoming">
+    <div class="prose lede"><p>Lanterns of Hope is our plan for bringing the light show back as a fundraiser supporting FLP’s disaster-relief work. Sponsored lanterns would help fund recovery assistance for Florida families.</p></div>
+    <div class="prose">
+      <p>The original show outgrew a residential street, so bringing it back will require a venue, sponsors, volunteers, and a production crew.</p>
+      <p>If you may be able to help as a host site, sponsor, or volunteer, we’d like to hear from you.</p>
+    </div>
+    <div class="btns"><a class="btn" href={help}>Help bring it back</a><a class="btn btn--ghost" href="/give/volunteer">Volunteer</a></div>
+  </Section>
+  <Section id="list" eyebrow="Mailing list" title="Be told first" intro="If you came to the original light show and want to know whether Lanterns of Hope returns, join this list. We’ll use it for updates about the light show unless you choose to receive other FLP news too.">
+    <div><Form form="lanterns" /></div>
   </Section>
 </BaseLayout>
-
-<style>
-  .intro { font-size: var(--step-1); }
-  .totals { list-style: none; padding: 0; margin: var(--space-md) 0; display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); }
-  .totals li { border-top: 3px solid var(--color-accent); padding-top: var(--space-sm); }
-  .totals strong { display: block; font-family: var(--font-display); font-size: var(--step-2); line-height: 1; }
-  .totals span { display: block; margin-top: 0.3rem; color: var(--color-text-muted); font-size: var(--step--1); }
-  .quotes { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); margin-top: var(--space-md); }
-  blockquote { margin: 0; border-left: 4px solid var(--color-accent); padding-left: var(--space-sm); }
-  blockquote p { font-style: italic; }
-  cite { font-size: var(--step--1); color: var(--color-text-muted); font-style: normal; }
-</style>

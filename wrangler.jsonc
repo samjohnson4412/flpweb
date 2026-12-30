@@ -3,16 +3,26 @@
   "name": "flpweb",
   "compatibility_date": "2026-09-13",
 
-  // Static-assets-only Worker: there is no server code, so no "main" entry.
-  // Cloudflare serves ./dist directly from its edge.
+  // Only /api/* runs code (the forms). Every page is a static file from ./dist.
+  "main": "./src/worker/index.ts",
   "assets": {
     "directory": "./dist",
-
-    // Astro builds directory-style routes (/about/ -> about/index.html).
-    // "auto-trailing-slash" resolves both /about and /about/ to that file.
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
-
-    // Serve our own 404.html for unmatched paths.
     "not_found_handling": "404-page"
-  }
+  },
+
+  // Where form emails come from and go to. FORM_TO takes a comma-separated list.
+  // The API key is a secret, never stored here: npx wrangler secret put RESEND_API_KEY
+  "vars": {
+    "FORM_FROM": "FLP website <forms@floridalanternproject.org>",
+    "FORM_TO": "info@floridalanternproject.org"
+  },
+
+  // Five submissions a minute, per form, per visitor.
+  "ratelimits": [
+    { "name": "FORM_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
 }

@@ -2,118 +2,62 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
+import Card from '../../components/Card.astro';
+import Board from '../../components/Board.astro';
 import Stats from '../../components/Stats.astro';
-import { BOARD } from '../../consts';
 import Video from '../../components/Video.astro';
-import { VIDEOS } from '../../data/videos';
-
-const VALUES = [
-  { name: 'Family-Centered Support', body: 'Every decision prioritizes the well-being and stability of families affected by disaster — which in practice usually means counting the pets too.' },
-  { name: 'Community-Driven Impact', body: 'Communities support one another faster than institutions can mobilize. Our job is often to make that easier rather than to replace it.' },
-  { name: 'Breaking Barriers', body: 'Bureaucracy and red tape should never stand between a family and help. We cut through obstacles rather than explaining them.' },
-  { name: 'Integrity & Accountability', body: 'We publish our numbers, including the unflattering ones, and we would rather be checked than trusted.' },
-  { name: 'Innovative Solutions', body: 'Drones, weather stations, eSIM phone plans. Whatever gets help there faster, whether or not it looks like charity work.' },
-];
+import photo from '../../assets/photos/light-show-crowd.jpg';
+import { STATS } from '../../consts';
 ---
-<BaseLayout
-  title="About Us"
-  description="The Florida Lantern Project began as a South Tampa holiday light show and became a disaster relief organization after Hurricanes Helene and Milton."
->
-  <Hero
-    eyebrow="About us"
-    title="We started as a light show"
-    lede="That sounds like a non sequitur until you notice that both jobs are the same one: get light to where it's dark, and get people to show up for each other."
-  />
-
-  <Section title="Our story" seam={false}>
+<BaseLayout title="About Us" description="The Florida Lantern Project began as a South Tampa holiday light show and became a disaster relief organization after Hurricanes Helene and Milton.">
+  <Hero eyebrow="About us" title="We started as a light show" lede="FLP grew out of a South Tampa holiday light show that spent eight seasons bringing people together and raising money for local charities. Hurricanes Helene and Milton eventually gave that community a very different job to do." image={photo} />
+  <Section first side eyebrow="2015 to now" title="Our story">
     <div class="prose">
-      <p>
-        In 2015 a computerized holiday light show went up in a front yard on
-        Sylvan Ramble Street in South Tampa. It grew — flame effects, water,
-        smoke, thousands of individually controllable lights choreographed to
-        music — and it grew again. On peak nights more than 500 people came. Over
-        the years more than 20,000 did, and the show raised roughly $50,000 for
-        local charities feeding and clothing Tampa Bay children. It ended up on
-        NBC Nightly News.
-      </p>
-      <p>
-        By 2023 it had outgrown a residential street. We looked at larger venues.
-        Then, in 2024, Hurricanes Helene and Milton arrived two weeks apart, and
-        the question of where to put a light show stopped being the interesting
-        one.
-      </p>
-      <p>
-        We stepped outside our mission to help, with no budget and no plan beyond
-        the phone numbers of people who owed us favors. We booked hotel rooms.
-        We drove people inland. We flew a drone over damaged roofs and wrote up
-        what we saw so families could file claims. By the end of the year we had
-        assisted more than 50 individuals and families.
-      </p>
-      <p>
-        In 2025 we became the Florida Lantern Project. The name changed; the idea
-        didn't. We still bring light. We just try to do it before the dark part.
-      </p>
+      <p>In 2015, a computerized holiday light show went up in a front yard on Sylvan Ramble Street in South Tampa. It grew to include flame effects, water, smoke, and thousands of individually controllable lights choreographed to music.</p>
+      <p>More than 500 people came on peak nights. Across eight seasons, the show welcomed more than 20,000 visitors and raised roughly $50,000 for local charities, including organizations feeding and clothing children across Tampa Bay. It was eventually featured on NBC Nightly News.</p>
+      <p>By 2023, the event had outgrown a residential street.</p>
+      <p>Then Hurricanes Helene and Milton hit Florida 13 days apart in 2024.</p>
+      <p>We stepped outside our usual mission and began helping families with lodging, transportation, storm information, phone service, damage documentation, cleanup, and recovery resources. With no staff or operating budget, the response relied entirely on volunteers, equipment we already had, and community partners willing to help.</p>
+      <p>By the end of the response, FLP had assisted more than 50 individuals and families.</p>
+      <p>In 2025, the organization became the Florida Lantern Project. The light show had always been about bringing people together to help others. The new mission built on that same idea in a different way.</p>
     </div>
   </Section>
-
-  <Section title="Our impact" tone="surface">
-    <p>
-      Numbers we can stand behind, with the stories underneath them on the
-      <a href="/response">response pages</a>.
-    </p>
-    <Stats />
-    <Video video={VIDEOS.mayor} />
-  </Section>
-
-  <Section title="Mission and vision">
-    <div class="pair">
-      <div>
-        <h3>Mission</h3>
-        <p>
-          To bring light to communities in times of disaster by providing
-          innovative, immediate, and family-centered relief, critical resources,
-          and community-driven support.
-        </p>
+  <Section tone="paper" eyebrow="The record" title="Our impact">
+    <div class="prose lede"><p>Numbers we can stand behind, with the stories behind them on the <a href="/response">response pages</a>.</p></div>
+    <Stats items={STATS} />
+    <div class="split">
+      <div class="prose">
+        <h3>A message from Mayor Castor</h3>
+        <p>Tampa Mayor Jane Castor recorded this message for Beacons of Hope, our first gala, in June 2025, recognizing grassroots disaster response.</p>
+        <p><a href="/events/beacons-of-hope">About Beacons of Hope</a></p>
       </div>
-      <div>
-        <h3>Vision</h3>
-        <p>
-          A Florida where no family faces disaster alone. Through decisive action,
-          we ensure aid reaches those who need it, when they need it, no matter
-          the obstacles.
-        </p>
-      </div>
+      <Video id="z7ZCbTJso6w" title="A message from Tampa Mayor Jane Castor" />
     </div>
   </Section>
-
-  <Section tone="surface" title="What we actually mean by our values">
-    <ul class="values">
-      {VALUES.map((v) => (
-        <li><strong>{v.name}</strong><p>{v.body}</p></li>
-      ))}
-    </ul>
+  <Section eyebrow="Why we exist" title="Mission and vision">
+    <div class="grid">
+      <Card icon="lighthouse" tag="Mission" title="Bring light in times of disaster"><p>To bring light to communities in times of disaster by providing innovative, immediate, and family-centered relief, critical resources, and community-driven support.</p></Card>
+      <Card icon="sun" tag="Vision" title="No family faces disaster alone"><p>A Florida where no family faces disaster alone. Through decisive action, we ensure aid reaches those who need it, when they need it, no matter the obstacles.</p></Card>
+    </div>
   </Section>
-
-  <Section title="Board of directors">
-    <ul class="board">
-      {BOARD.map((m) => (<li><strong>{m.name}</strong><span>{m.role}</span></li>))}
-    </ul>
-    <p>
-      We are currently without a treasurer and actively looking.
-      <a href="/give/board">Board service &rarr;</a>
-    </p>
+  <Section tone="paper" eyebrow="Values" title="What our values mean">
+    <div class="grid">
+      <Card title="Family first"><p>Our decisions start with what keeps a household safe and stable—including its pets.</p></Card>
+      <Card title="Community-led"><p>Local communities usually understand their own needs better than an outside organization does. We work with them rather than around them.</p></Card>
+      <Card title="Red tape free"><p>We keep our own processes simple and help families work through complicated systems when we can.</p></Card>
+      <Card title="Transparent"><p>Our board, filings, and available financial information are public. Supporters should be able to verify who we are and what we do.</p></Card>
+      <Card title="Innovative"><p>We use whatever practical tools make sense for the problem, from drones and eSIMs to more traditional volunteer and recovery support.</p></Card>
+    </div>
+  </Section>
+  <Section eyebrow="Leadership" title="Board of directors" intro="Our board serves without pay and meets quarterly.">
+    <Board />
+    <div class="prose">
+      <p class="eyebrow">About our founder</p>
+      <h3>Sam Johnson, President</h3>
+      <p>Sam Johnson founded the organization that became the Florida Lantern Project in 2015, at age 16, as a Halloween light show in a South Tampa front yard.</p>
+      <p>Across eight seasons, the show drew more than 20,000 visitors, raised roughly $50,000 for local charities, and received national coverage from NBC Nightly News.</p>
+      <p>When Hurricanes Helene and Milton hit Florida in 2024, the organization shifted from fundraising for other local causes to direct disaster relief. FLP ultimately assisted more than 50 individuals and families through the two storms.</p>
+      <p>Sam holds an FAA Part 107 remote pilot certificate and conducts FLP’s aerial damage-documentation work. Sam also runs Crossroads Technology, a Tampa technology company serving churches, schools, small businesses, and other organizations.</p>
+    </div>
   </Section>
 </BaseLayout>
-
-<style>
-  .prose p { font-size: var(--step-0); }
-  .prose p:first-child { font-size: var(--step-1); }
-  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md); margin-top: var(--space-md); }
-  .pair h3 { color: var(--flp-navy-700); }
-  .values { list-style: none; padding: 0; display: grid; gap: var(--space-md); margin-top: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
-  .values strong { display: block; font-family: var(--font-display); font-size: var(--step-1); margin-bottom: 0.3rem; }
-  .values p { margin: 0; }
-  .board { list-style: none; padding: 0; margin: var(--space-md) 0; display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
-  .board li { border-left: 4px solid var(--color-accent); padding-left: var(--space-sm); }
-  .board span { display: block; color: var(--color-text-muted); font-size: var(--step--1); }
-</style>

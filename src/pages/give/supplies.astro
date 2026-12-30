@@ -3,69 +3,34 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
 import Figure from '../../components/Figure.astro';
+import Icon from '../../components/Icon.astro';
 import truck from '../../assets/photos/supply-truck.jpg';
 import { ORG } from '../../consts';
+const items = [['flashlight', 'Flashlights and batteries'], ['drop', 'Toiletries and hygiene supplies'], ['bowl-food', 'Non-perishable food and bottled water'], ['first-aid-kit', 'First aid supplies'], ['tent', 'Tarps, work gloves, and heavy-duty trash bags'], ['battery-charging', 'Phone chargers and power banks'], ['paw-print', 'Pet food and basic pet supplies'], ['book-open', 'Books and small toys for children']];
 ---
-<BaseLayout
-  title="Donate Supplies"
-  description="Donate emergency supplies or host a supply drive for the Florida Lantern Project."
->
-  <Hero
-    eyebrow="In-kind giving"
-    title="Donate supplies or run a drive"
-    lede="Not everything useful is money. Some of the most valuable things we hand out cost a few dollars each."
-  />
-
-  <Section title="What we need" seam={false}>
-    <ul class="needs">
-      <li>Flashlights and batteries</li>
-      <li>Toiletries and hygiene supplies</li>
-      <li>Non-perishable food and bottled water</li>
-      <li>First aid supplies</li>
-      <li>Tarps, work gloves, and heavy-duty trash bags</li>
-      <li>Phone chargers and power banks</li>
-      <li>Pet food and basic pet supplies</li>
-      <li>Books and small toys for children</li>
-    </ul>
-    <p class="note">
-      Pet supplies matter more than people expect. Families arriving at a hotel
-      with an animal usually left in a hurry and brought nothing for it.
-    </p>
+<BaseLayout title="Donate Supplies" description="Donate emergency supplies or host a supply drive for the Florida Lantern Project.">
+  <Hero crumb={{ href: '/give', label: 'Give' }} eyebrow="In-kind giving" title="Donate supplies or run a drive">
+    <div class="prose lede"><p>Some disaster-response needs are better met with useful items already on hand. Supply drives can help us build that capacity before a storm.</p><p>Because needs change, please contact us before organizing a large collection.</p></div>
+  </Hero>
+  <Section first eyebrow="The list" title="Items we may request">
+    <ul class="grid grid--sm items">{items.map(([icon, label]) => <li><Icon name={icon} size={24} />{label}</li>)}</ul>
+    <p class="note">Pet supplies can be especially useful. Families evacuating with animals may arrive at temporary lodging without food, bowls, carriers, or other basics.</p>
   </Section>
-
-  <Section tone="surface" title="Host a supply drive">
-    <p class="intro">
-      Businesses, schools, and congregations run some of our most effective
-      collections. We'll give you a list, a poster, and a collection point, and
-      we'll handle pickup.
-    </p>
-    <p>
-      Drives work best in the weeks <em>before</em> hurricane season, not during
-      it — supplies collected in September are already where they need to be when
-      a storm forms in October.
-    </p>
-    <Figure
-      src={truck}
-      alt="The inside of a box truck packed with donated furniture, boxes and household supplies."
-      caption="A single drive, loaded. This is what a church car park produces in an afternoon."
-      ratio="3 / 4"
-    />
-    <p><a class="btn" href={`mailto:${ORG.email}?subject=Hosting%20a%20supply%20drive`}>Set up a drive</a></p>
-  </Section>
-
-  <Section title="Wishlist">
-    <p>
-      {/* TODO(sam): add the Amazon wishlist URL referenced in the 2025 gala script. */}
-      We maintain an online wishlist so you can send items directly.
-      <a href={`mailto:${ORG.email}?subject=Wishlist%20link`}>Ask us for the current link</a>
-      and we'll send it over.
-    </p>
+  <Section tone="paper" eyebrow="Drives" title="Host a supply drive">
+    <div class="split">
+      <div class="stack">
+        <div class="prose">
+          <p>Businesses, schools, and congregations can organize collections when supplies are needed. We can help identify the items that are most useful, provide materials for the drive, and coordinate pickup.</p>
+          <p>When possible, collecting needed supplies before hurricane season gives us more time to organize them before a response begins.</p>
+        </div>
+        <div class="btns"><a class="btn" href={`mailto:${ORG.email}?subject=Hosting%20a%20supply%20drive`}>Set up a drive</a></div>
+      </div>
+      <Figure src={truck} ratio="4 / 3" alt="The inside of a box truck packed with donated furniture, boxes and household supplies." caption="Supplies collected through a community drive." />
+    </div>
   </Section>
 </BaseLayout>
-
 <style>
-  .needs { columns: 2 16rem; gap: var(--space-md); margin: var(--space-md) 0; }
-  .needs li { break-inside: avoid; margin-bottom: 0.3rem; }
-  .note { font-size: var(--step--1); color: var(--color-text-muted); }
-  .intro { font-size: var(--step-1); }
+  .items { list-style: none; padding: 0; }
+  .items li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); font: 500 1rem/1.35 var(--font-display); }
+  .items :global(svg) { flex: none; color: var(--gold-deep); }
 </style>

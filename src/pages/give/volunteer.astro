@@ -2,57 +2,29 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
-import Grid from '../../components/Grid.astro';
 import Card from '../../components/Card.astro';
-import { ORG } from '../../consts';
+import Form from '../../components/Form.astro';
 ---
-<BaseLayout
-  title="Volunteer"
-  description="Volunteer with the Florida Lantern Project — hotline, supply distribution, inspections, debris clearing, and event support."
->
-  <Hero
-    eyebrow="Volunteer"
-    title="We need hands, not just funds"
-    lede="This organization was entirely volunteer-run through the 2024 storms. It still largely is."
-  >
-    <p class="actions"><a class="btn" href={`mailto:${ORG.email}?subject=Volunteering`}>Get in touch</a></p>
+<BaseLayout title="Volunteer" description="Volunteer with the Florida Lantern Project — hotline, supply distribution, damage documentation, debris clearing, and event support.">
+  <Hero crumb={{ href: '/give', label: 'Give' }} eyebrow="Volunteer" title="We need people, not just donations" lede="FLP operated entirely through volunteers during the 2024 storms and continues to rely heavily on people willing to contribute their time and skills.">
+    <div class="btns"><a class="btn" href="#signup">Sign up below</a></div>
   </Hero>
-
-  <Section title="Where people are useful" seam={false}>
-    <Grid>
-      <Card title="Storm hotline" meta="Remote · during storms">
-        <p>Answering non-emergency questions, checking shelter status, and staying calm with people who aren't.</p>
-      </Card>
-      <Card title="Supply drives & distribution" meta="In person">
-        <p>Collecting, sorting, and getting supplies to where they're needed.</p>
-      </Card>
-      <Card title="Inspections" meta="Skilled">
-        <p>Drone pilots, roofers, contractors, and anyone who can read damage and write it up clearly.</p>
-      </Card>
-      <Card title="Cleanup crews" meta="In person · physical">
-        <p>Debris clearing and haul-outs after a storm. Bring gloves.</p>
-      </Card>
-      <Card title="Events" meta="Seasonal">
-        <p>Setup, staffing, and teardown for fundraisers — and, we hope, for the light show's return.</p>
-      </Card>
-      <Card title="Ambassadors" meta="Ongoing">
-        <p>Talking about the work in your own community, workplace, or congregation.</p>
-      </Card>
-    </Grid>
+  <Section first eyebrow="Roles" title="Where people are useful">
+    <div class="grid">
+      <Card icon="phone-call" tag="Remote · during storms" title="Storm hotline"><p>Answering non-emergency questions, checking shelter information, and helping callers work through practical storm concerns.</p></Card>
+      <Card icon="package" tag="In person" title="Supply drives & distribution"><p>Collecting, sorting, and distributing needed supplies.</p></Card>
+      <Card icon="drone" tag="Skilled" title="Documentation support"><p>Drone pilots, roofers, contractors, and others with relevant experience who can help document storm damage clearly.</p></Card>
+      <Card icon="broom" tag="In person · physical" title="Cleanup crews"><p>Helping clear debris and damaged materials after a storm.</p></Card>
+      <Card icon="calendar-star" tag="Seasonal" title="Events"><p>Setup, staffing, and teardown for fundraising events—and, we hope, a future return of the light show.</p></Card>
+      <Card icon="megaphone" tag="Ongoing" title="Ambassadors"><p>Helping people in your workplace, congregation, neighborhood, or community learn what FLP does.</p></Card>
+    </div>
   </Section>
-
-  <Section tone="surface" title="What to expect">
-    <p>
-      We're a small organization. You'll deal with actual decision-makers, your
-      time won't be wasted on process, and you'll see the outcome of what you did.
-      In exchange, things are sometimes improvised and occasionally urgent.
-    </p>
-    <p>
-      Tell us what you're good at and roughly when you're available. We'd rather
-      match you to something real than add you to a list.
-    </p>
-    <p><a class="btn" href={`mailto:${ORG.email}?subject=Volunteering`}>Email us</a></p>
+  <Section tone="paper" id="signup" eyebrow="Sign up" title="What to expect">
+    <div class="prose">
+      <p>We’re a small organization, so volunteers often work directly with the people making decisions and can see where their time is going.</p>
+      <p>Disaster response can also change quickly, and some roles may become active with little notice.</p>
+      <p>Tell us what you’re good at and roughly when you’re available. We’d rather contact you for something that fits than simply add another name to a list.</p>
+    </div>
+    <div><Form form="volunteer" /></div>
   </Section>
 </BaseLayout>
-
-<style>.actions { margin-top: var(--space-md); }</style>

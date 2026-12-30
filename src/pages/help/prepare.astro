@@ -2,67 +2,25 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
-import Grid from '../../components/Grid.astro';
 import Card from '../../components/Card.astro';
-import CallToAction from '../../components/CallToAction.astro';
+import { ORG } from '../../consts';
 ---
-<BaseLayout
-  title="Before a Storm"
-  description="Preparedness workshops, emergency readiness kits, and neighborhood weather stations from the Florida Lantern Project."
->
-  <Hero
-    eyebrow="Before a storm"
-    title="The cheapest help is the help that arrives early"
-    lede="Most of what makes a hurricane survivable is decided weeks before landfall — whether you have a plan, whether you have documentation, whether anyone nearby knows you're there."
-  />
-
-  <Section seam={false}>
-    <Grid>
-      <Card title="Preparedness workshops" meta="Free">
-        <p>
-          Practical emergency planning for families and community groups: what to
-          document, what to pack, when to leave, and who to tell.
-        </p>
-      </Card>
-      <Card title="Emergency readiness kits" meta="Sliding scale">
-        <p>
-          Assembled kits for families and businesses. Free for low-income
-          households affected by disaster; sliding-scale pricing otherwise.
-        </p>
-      </Card>
-      <Card title="Weather stations" meta="Sliding scale">
-        <p>
-          We install weather stations and webcams that feed open-source weather
-          networks, improving hyper-local forecasting for the whole neighborhood —
-          not just the property they sit on.
-        </p>
-      </Card>
-      <Card title="Pre-storm property inspection" meta="Sliding scale">
-        <p>
-          A drone survey and written report of your property <em>before</em> a
-          storm. When you file a claim afterwards, you have documented proof of
-          what the roof looked like the week before.
-        </p>
-        <p>Carried out under FAA Part 107 certification by a Florida licensed
-          home inspector.</p>
-      </Card>
-    </Grid>
+<BaseLayout title="Before a Storm" description="Free help making a hurricane plan: when to leave, where to go with your pets, what aid exists, and what to document before a storm.">
+  <Hero crumb={{ href: '/help', label: 'Get Help' }} eyebrow="Before a storm" title="Good planning starts before landfall" lede="A lot of the decisions that matter during a hurricane are easier to make ahead of time: whether you may need to leave, where you can go, what to do with your pets, and what information you should have with you." />
+  <Section first>
+    <div class="grid grid--4">
+      <Card icon="users-three" tag="Free" title="Make a plan with us"><p>Call the storm line before the season or when a storm begins threatening Florida. We can help you think through when you may need to leave, where you could go, and who should know your plans.</p></Card>
+      <Card icon="paw-print" tag="Free" title="A plan for your pets"><p>Many shelters cannot accept animals, and that can make evacuation much harder. We can help you look for options that include the whole household.</p></Card>
+      <Card icon="hand-coins" tag="Free" title="Know your aid options"><p>FEMA assistance, SBA disaster loans, and local programs may be available to homeowners and renters after a disaster. We can help you understand what those programs are before you need them.</p></Card>
+      <Card icon="camera" tag="Free" title="Document your home now"><p>Before a storm, walk through your home with your phone. Record every room, the outside of the property, major belongings, and anything else you may later need to document. Keep copies somewhere other than your phone.</p></Card>
+    </div>
   </Section>
-
-  <Section tone="surface" title="Why pre-storm documentation matters">
-    <p>
-      After Milton, the families who struggled most weren't always the ones with
-      the worst damage. They were the ones who couldn't prove what the damage
-      replaced. Insurers ask for before-and-after. Most people only have after.
-    </p>
-    <p>
-      A pre-storm inspection is thirty minutes and a PDF. It is the single
-      cheapest thing you can do to protect a claim.
-    </p>
+  <Section tone="paper" eyebrow="Documentation" title="Why pre-storm documentation matters">
+    <div class="prose lede"><p>After Milton, some families had difficulty showing what had changed or been damaged because they had very little documentation from before the storm.</p></div>
+    <div class="prose"><p>Insurers may ask for evidence of the condition of property and belongings. A simple video walkthrough and photographs taken ahead of time can make that process easier.</p></div>
   </Section>
-
-  <CallToAction title="Want a workshop in your neighborhood?" href="/contact" cta="Get in touch">
-    We run preparedness sessions for schools, churches, HOAs, and community
-    groups across Tampa Bay.
-  </CallToAction>
+  <Section tone="navy" title="Want help making a plan?">
+    <div class="prose lede"><p>Call the storm line at {ORG.phone} or send us a message. A person will help you think through your options before the next storm.</p></div>
+    <div class="btns"><a class="btn" href={`tel:${ORG.phoneHref}`}>Call {ORG.phone}</a><a class="btn btn--ghost" href="/contact">Get in touch</a></div>
+  </Section>
 </BaseLayout>

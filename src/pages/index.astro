@@ -1,182 +1,89 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
+import { Picture } from 'astro:assets';
 import Section from '../components/Section.astro';
-import Grid from '../components/Grid.astro';
 import Card from '../components/Card.astro';
+import Icon from '../components/Icon.astro';
+import More from '../components/More.astro';
+import Quote from '../components/Quote.astro';
 import Stats from '../components/Stats.astro';
-import Story from '../components/Story.astro';
-import CallToAction from '../components/CallToAction.astro';
-import Figure from '../components/Figure.astro';
-import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
 import StormAlert from '../components/StormAlert.astro';
-import heroPhoto from '../assets/photos/roof-inspection-drone.jpg';
-import lightShow from '../assets/photos/light-show-crowd.jpg';
-import audience from '../assets/photos/light-show-audience.jpg';
-import { ORG, NOW, STORM } from '../consts';
+import photo from '../assets/photos/roof-inspection-drone.jpg';
+import { STATS, STORM } from '../consts';
+const values = [['users-three', 'Family first'], ['handshake', 'Community-led'], ['scissors', 'Red tape free'], ['magnifying-glass', 'Transparent'], ['lightbulb', 'Innovative']];
 ---
-
-<BaseLayout
-  title={ORG.name}
-  description="A Tampa 501(c)(3) providing emergency lodging, storm inspections, cleanup, and preparedness support to Florida families — stepping in where the official answer doesn't fit."
->
-  <Hero
-    title="No family should face disaster alone"
-    lede="When a storm is coming, the official advice is to seek shelter. But shelters turn away pets. Adjusters can't beat the next hurricane. Aid programs go unmentioned. We are what happens when the standard answer doesn't fit your situation."
-    image={heroPhoto}
-    imageAlt=""
-    size="tall"
-  >
-    <p class="actions">
-      <a class="btn" href="/help">Get help</a>
-      <a class="btn btn--ghost" href="/give/lantern-keeper">Become a Lantern Keeper</a>
-    </p>
-  </Hero>
-
+<BaseLayout title="Florida Lantern Project — No family should face disaster alone" description="A Tampa 501(c)(3) helping Florida families before, during, and after a storm: pet-friendly emergency lodging, damage documentation, cleanup, and help with FEMA and SBA aid.">
   {STORM.active && <StormAlert />}
+  <header class="home on-navy">
+    <Picture src={photo} alt="" formats={['webp']} widths={[640, 1200, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="bg" />
+    <div class="wrap">
+      <p class="eyebrow">Florida Lantern Project · Tampa Bay</p>
+      <h1>No family should face disaster alone</h1>
+      <p class="lede">We are what happens when the standard answer doesn’t fit your situation.</p>
+      <div class="btns"><a class="btn" href="/help">Get help</a><a class="btn btn--ghost" href="/give/lantern-keeper">Become a Lantern Keeper</a></div>
+    </div>
+  </header>
+  <div class="wrap"><ul class="values">{values.map(([icon, label]) => <li><Icon name={icon} size={32} />{label}</li>)}</ul></div>
 
-  <Section title="Where things stand" meta={`As of ${NOW.asOf}`} seam={false}>
-    <p class="intro">{NOW.lede}</p>
-    <Grid min="280px">
-      {NOW.items.map((item) => (
-        <Card title={item.title}>
-          <p>{item.body}</p>
-        </Card>
-      ))}
-    </Grid>
+  <Section first side title="Rapid relief. Real impact. Rooted in community.">
+    <div class="prose">
+      <p>The Florida Lantern Project began in 2015 as a holiday light show in a South Tampa front yard. It drew more than 20,000 neighbors and raised around $50,000 for local charities.</p>
+      <p>When Hurricanes Helene and Milton hit in 2024, we redirected the same community relationships, equipment, and hands-on approach toward disaster relief. Today, we help Florida families navigate the situations that do not always fit neatly into existing systems: finding somewhere safe that accepts pets, documenting storm damage, staying connected, and understanding what assistance may be available.</p>
+    </div>
+    <More href="/about">Our story</More>
   </Section>
 
-  <Section title="What we did in 2024" meta="The record" space="tight" tone="surface">
-    <p class="intro">
-      In 2024, Hurricanes Helene and Milton hit Florida two weeks apart. We had no
-      budget and no staff. We had hotel partnerships, a drone, volunteers, and a
-      phone that kept ringing.
-    </p>
-    <Stats />
-    <p class="more"><a href="/response">See the full response &rarr;</a></p>
+  <Section tone="paper" eyebrow="What we do" title="Before, during and after a storm" intro="Our help is organized around when you need it.">
+    <div class="grid">
+      <Card icon="sun" tag="Before" title="Get ready" href="/help/prepare" cta="Before a storm"><p>Make a plan before you need it: when to leave, where to go, what to do with your pets, and what you should document before a storm.</p></Card>
+      <Card icon="hurricane" tag="During" title="Get out safely" href="/help/during" cta="During a storm"><p>Evacuation help, finding somewhere that takes the whole family—including pets—and a storm line answered by a person.</p></Card>
+      <Card icon="house-line" tag="After" title="Get back on your feet" href="/help/recover" cta="After a storm"><p>Drone damage documentation, wellness checks, cleanup, and help navigating FEMA, SBA, and insurance paperwork.</p></Card>
+    </div>
   </Section>
 
-  <Section title="What we can do for you today" meta="How we help">
-    <Grid>
-      <Card title="Document your damage" href="/help/recover" meta="Free, year-round">
-        <p>
-          A Florida-licensed home inspector and FAA-licensed drone pilot look at
-          your roof and property, and you get a written report. It does not
-          matter whether the damage is from last week or from Milton.
-        </p>
-      </Card>
-      <Card title="Find aid nobody mentioned" href="/help/recover" meta="FEMA · SBA · local">
-        <p>
-          SBA disaster loans are available to homeowners, not just businesses.
-          Almost nobody is told that. We sit down and go through what you may
-          qualify for, and help you file it.
-        </p>
-      </Card>
-      <Card title="Reach a person" href="/contact" meta="Storm line">
-        <p>
-          Official hotlines give official answers. Ours answers the question you
-          actually asked — about your evacuation zone, your cracked window, your
-          medical equipment, your animals.
-        </p>
-      </Card>
-    </Grid>
-    <p class="boundary">
-      We are not insurance adjusters and we do not negotiate with your insurer.
-      We inspect, we document, and we hand you the report. What you do with it is
-      entirely yours.
-    </p>
-    <p class="more"><a href="/help">Before, during, and after a storm &rarr;</a></p>
+  <Section eyebrow="Why FLP" title="When the standard answer doesn’t fit" intro="Disaster assistance is often designed around a typical situation. Real families are rarely that simple.">
+    <div class="grid">
+      <Card icon="paw-print" tag="Shelters turn away pets" title="We plan for the whole family"><p>Pets are one of the most common reasons families hesitate to evacuate. We help look for options that can accommodate everyone.</p></Card>
+      <Card icon="drone" tag="Damage needs to be documented quickly" title="We document what happened"><p>An FAA-certified remote pilot can survey roof and property damage and provide a written report that you can keep with your records.</p></Card>
+      <Card icon="file-text" tag="Aid goes unmentioned" title="We help you understand your options"><p>SBA disaster loans are available to eligible homeowners and renters, not only businesses. We can help you understand FEMA, SBA, and other programs and work through the paperwork.</p></Card>
+    </div>
   </Section>
 
-  <Section tone="surface" title="One night in October" meta="Who we helped" space="loose">
-    <Grid min="320px">
-      <Story name="Peter" context="Hurricane Milton · emergency lodging">
-        <p>
-          A college student, ordered out of their dorm. No family nearby. Shelters
-          wouldn't take their cat — their only companion. When they called us, they
-          were planning to ride out the storm in their car.
-        </p>
-        <p>We put them both in a hotel that night.</p>
-        <blockquote>
-          My cat and I have only been able to safely make it through Hurricane
-          Milton because of the help given to us by this organization.
-        </blockquote>
-      </Story>
-      <Story name="Amy" context="Helene, then Milton · relocation">
-        <p>
-          A single mother with two kids, two cats, and a dog. Helene flooded her
-          house and totaled her car. Days later — before an adjuster could even
-          visit — Milton arrived.
-        </p>
-        <p>
-          We moved all six of them more than a hundred miles inland, hours before
-          landfall. No forms. No waitlist.
-        </p>
-      </Story>
-    </Grid>
-    <PhotoPlaceholder
-      subject="A family and their pets arriving somewhere safe before landfall"
-      source="Shoot this ourselves, with written permission, the next time we place someone. Never stock — a stock photo beside Peter's or Amy's real story reads as documentation of that story, and it isn't."
-      ratio="3 / 2"
-    />
-    <p class="more"><a href="/response">Read more stories &rarr;</a></p>
+  <Section tone="navy" eyebrow="The record" title="What we did in 2024">
+    <div class="prose lede"><p>Hurricanes Helene and Milton hit Florida 13 days apart. FLP had no staff and a $0 operating budget. The response was made possible through volunteers, existing relationships, donated resources, and partners willing to help.</p></div>
+    <Stats items={STATS} />
+    <div class="measure"><Quote><p>“My cat and I have only been able to safely make it through Hurricane Milton because of the help given to us by this organization.”</p><p><strong>Peter, Hurricane Milton, 2024</strong></p></Quote></div>
+    <More href="/response">See our full response</More>
   </Section>
 
-  <Section title="Where we came from" meta="Our story">
-    <p class="intro">
-      We started in 2015 as Sylvan Ramble Lights — a front-yard holiday light show
-      in South Tampa that drew more than 20,000 neighbors and raised around
-      $50,000 for local charities. It landed us on NBC Nightly News.
-    </p>
-    <p class="intro">
-      In 2024 the storms came, and the same equipment, volunteers, and stubbornness
-      got pointed somewhere new. We still bring light. We just do it earlier now.
-    </p>
-    <Figure
-      src={lightShow}
-      size="wide"
-      alt="A crowd of neighbours filling the street outside a South Tampa house lit in green and purple for the Sylvan Ramble Lights show."
-      caption="Sylvan Ramble Lights, South Tampa. On peak nights more than 500 people came."
-    />
-    <p class="more"><a href="/about">Our story &rarr;</a> &nbsp;·&nbsp; <a href="/about/press">Press coverage &rarr;</a></p>
+  <Section tone="paper" eyebrow="Why we exist" title="No family faces disaster alone">
+    <div class="grid">
+      <Card icon="lighthouse" tag="Mission" title="Bring light in times of disaster"><p>To bring light to communities in times of disaster by providing innovative, immediate, and family-centered relief, critical resources, and community-driven support.</p></Card>
+      <Card icon="sun" tag="Vision" title="Help that arrives when it’s needed"><p>A Florida where no family faces disaster alone. Through decisive action, we ensure aid reaches those who need it, when they need it, no matter the obstacles.</p></Card>
+    </div>
+    <More href="/about/transparency">Transparency and financials</More>
   </Section>
 
-  <Section title="The light show is coming back" meta="What's next" space="tight" tone="surface">
-    <p class="intro">
-      From 2015 to 2023 the Sylvan Ramble light show drew more than 20,000
-      neighbours to one South Tampa street. It's returning as
-      <strong>Lanterns of Hope</strong> — a holiday display where sponsored
-      lanterns fund storm recovery for Florida families.
-    </p>
-    <Figure
-      src={audience}
-      size="wide"
-      alt="A large crowd seated and standing on a lawn under oak trees, watching the light show at dusk."
-      caption="The audience it built. Lanterns of Hope starts from here."
-    />
-    <p class="more">
-      <a class="btn" href="/events/lanterns-of-hope">About Lanterns of Hope</a>
-    </p>
+  <Section tone="navy" eyebrow="Stand with us" title="Readiness starts before a storm">
+    <div class="prose lede">
+      <p>Most donations arrive after a disaster. But some of the most important expenses happen before landfall: keeping the storm line available, maintaining equipment, and having enough flexibility to help when a family calls.</p>
+      <p>Even $10 a month helps us stay ready.</p>
+    </div>
+    <div class="btns"><a class="btn" href="/give/lantern-keeper">Become a Lantern Keeper</a><a class="btn btn--ghost" href="/give/volunteer">Volunteer</a><a class="btn btn--ghost" href="/partner">Partner with us</a></div>
   </Section>
-
-  <CallToAction title="The quiet years are the expensive ones" href="/give/lantern-keeper" cta="Become a Lantern Keeper">
-    Anyone will give after a hurricane. The hard part is staying ready through two
-    seasons when nothing happens — keeping the inspections running and the phone
-    answered so that the next time, we say yes within the hour instead of starting
-    from nothing. Even $10 a month does that.
-  </CallToAction>
 </BaseLayout>
-
 <style>
-  .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
-  .intro { font-size: var(--step-1); }
-  .more { margin-top: var(--space-md); font-family: var(--font-display); font-weight: 600; }
-  .boundary {
-    margin-top: var(--space-md);
-    max-width: 56ch;
-    font-size: var(--step--1);
-    color: var(--color-text-muted);
-    border-left: 3px solid var(--color-accent);
-    padding-left: var(--space-sm);
-  }
+  .home { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-900); color: var(--white); text-align: center; }
+  .home::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(17 17 45 / 0.76), rgb(17 17 45 / 0.72)); }
+  .home :global(.bg) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .home .wrap { display: grid; justify-items: center; gap: 22px; padding-block: clamp(88px, 12vw, 148px) clamp(96px, 11vw, 132px); }
+  .home h1 { font-size: var(--display); line-height: 1.05; max-width: 11em; }
+  .home .lede { color: var(--white); }
+  .home .btns { justify-content: center; }
+  .values { position: relative; z-index: 1; list-style: none; padding: 0; margin-top: -56px; display: flex; flex-wrap: wrap; gap: 12px 16px; }
+  .values li { flex: 1 1 150px; display: grid; justify-items: center; gap: 10px; padding: 22px 10px 18px; text-align: center; background: var(--white); border-radius: var(--radius); border-bottom: 4px solid var(--gold); box-shadow: 0 14px 34px rgb(17 17 45 / 0.12); font: 600 1.0625rem/1.2 var(--font-display); }
+  .values li:nth-child(even) { border-color: var(--navy-700); }
+  .values :global(svg) { color: var(--gold-deep); }
+  .measure { max-width: 760px; }
+  .measure strong { font-size: var(--small); }
 </style>

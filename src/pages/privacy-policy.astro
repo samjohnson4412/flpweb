@@ -3,14 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import { ORG } from '../consts';
-/* Ported from the previous site (effective 04/29/2025). Substance unchanged.
-   Fixed: the old page gave the ZIP as 33509; it is 33609. */
+/* Ported from the Framer site. Changed at the move: services FLP no longer sells
+   were removed, and the tools this site uses were added. */
 ---
 <BaseLayout title="Privacy Policy" description="How the Florida Lantern Project collects, uses, shares, and safeguards your personal information.">
-  <Hero eyebrow="Effective 29 April 2025" title="Privacy Policy" tone="cream" />
+  <Hero eyebrow="Updated December 30, 2026" title="Privacy Policy" />
 
-  <Section seam={false}>
-    <div class="legal">
+  <Section first>
+    <div class="prose policy">
       <p>
         The Florida Lantern Project (“FLP”, “we”, “our”, or “us”) is committed to
         protecting your privacy. This Privacy Policy explains how we collect, use,
@@ -21,13 +21,12 @@ import { ORG } from '../consts';
       <h2>1. Information we collect</h2>
       <p>We collect information you provide directly to us, such as when you:</p>
       <ul>
-        <li>Register for a workshop</li>
         <li>Request evacuation or transportation assistance</li>
         <li>Contact the disaster support hotline</li>
         <li>Request wellness checks, emergency repairs, or home cleanup</li>
-        <li>Request an inspection</li>
+        <li>Request roof or property documentation</li>
+        <li>Volunteer, partner with us, or join a mailing list</li>
         <li>Apply for other support</li>
-        <li>Purchase services such as drone inspections, weather station installations, or emergency readiness kits</li>
         <li>Donate or sponsor through Beacons of Hope, Lanterns of Hope, or other fundraising activities</li>
         <li>Subscribe to our Lantern Keeper monthly giving program</li>
         <li>Contact us by email, phone, or through our website</li>
@@ -51,7 +50,7 @@ import { ORG } from '../consts';
         <li>Comply with legal obligations and reporting requirements</li>
       </ul>
 
-      <h2>3. How we share your information</h2>
+      <h2 id="sharing">3. How we share your information</h2>
       <p><strong>We do not sell or rent your personal information.</strong></p>
       <p>
         We may share information with trusted partners or service providers who
@@ -74,9 +73,9 @@ import { ORG } from '../consts';
       <p>
         However, some assistance programs (such as FEMA or SBA aid) are operated by
         government agencies we do not control, and applying to them may be
-        available only to US citizens and/or involve different privacy practices.
+        limited by citizenship or immigration status and involve different privacy practices.
         If you are concerned about privacy or data sharing, please contact us
-        before seeking services connected to government programs. We're here to
+        before seeking services connected to government programs. We’re here to
         help you make the safest decision.
       </p>
 
@@ -96,7 +95,7 @@ import { ORG } from '../consts';
       </ul>
       <p>Opting out of communications may affect your access to some services, especially during disaster response efforts.</p>
 
-      <h2>6. Children's privacy</h2>
+      <h2>6. Children’s privacy</h2>
       <p>
         Our services are not directed to children under 13, and we do not knowingly
         collect personal information directly from children. We may collect
@@ -104,7 +103,7 @@ import { ORG } from '../consts';
         under 13 in order to provide disaster relief services.
       </p>
       <p>
-        This is permitted under the Children's Online Privacy Protection Act
+        This is permitted under the Children’s Online Privacy Protection Act
         (COPPA) when the information is provided by a legal guardian to protect the
         health or safety of the child in an emergency or public safety context. We
         use it solely to provide essential support to families during and after
@@ -114,16 +113,18 @@ import { ORG } from '../consts';
 
       <h2>7. Third-party links</h2>
       <p>
-        Our website may contain links to external sites we do not control. We are
-        not responsible for the content or privacy practices of those sites.
+        Our website contains links to external sites we do not control, including
+        Givebutter, which processes our donations, and YouTube, which hosts our
+        videos. YouTube’s player loads only if you choose to play a video, though
+        preview images come from YouTube’s servers. We are not responsible for the
+        content or privacy practices of those sites.
       </p>
 
-      <h2>8. Fundraising and revenue activities</h2>
+      <h2>8. Fundraising</h2>
       <p>
-        Certain programs — drone inspections, weather station installations,
-        emergency readiness kits, and Lantern Keeper memberships — may involve
-        collecting payment and service-related information. We handle it securely
-        and only to provide services and maintain financial sustainability. All
+        Donations, event tickets, and Lantern Keeper memberships may involve
+        collecting payment information. We handle it securely and only to process
+        your gift or purchase and keep the records we are required to keep. All
         fundraising activities, including Beacons of Hope and Lanterns of Hope,
         comply with applicable privacy and donor protection laws.
       </p>
@@ -147,12 +148,7 @@ import { ORG } from '../consts';
 </BaseLayout>
 
 <style>
-  .legal { max-width: var(--measure); }
-  .legal h2 { font-size: var(--step-1); margin-top: var(--space-md); }
-  .legal ul { margin-bottom: var(--space-sm); }
-  .emphasis {
-    background: var(--color-surface); border-left: 4px solid var(--color-accent);
-    padding: var(--space-sm) var(--space-md); border-radius: var(--radius); margin: var(--space-sm) 0;
-  }
-  .emphasis p:last-child { margin-bottom: 0; }
+  .policy { margin-inline: auto; width: 100%; }
+  h2 { font-size: 1.375rem; font-weight: 600; margin-top: 10px; }
+  .emphasis { display: grid; gap: 12px; padding: 22px 26px; background: var(--white); border-radius: var(--radius); }
 </style>

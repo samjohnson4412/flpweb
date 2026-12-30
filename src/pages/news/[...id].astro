@@ -1,31 +1,21 @@
 ---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
-import { getCollection, render } from 'astro:content';
-
 export async function getStaticPaths() {
-  const posts = await getCollection('news', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return (await getCollection('news', ({ data }) => !data.draft)).map((post) => ({ params: { id: post.id }, props: { post } }));
 }
-
+interface Props { post: CollectionEntry<'news'> }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const fmt = post.data.date.toLocaleDateString('en-US', {
-  year: 'numeric', month: 'long', day: 'numeric',
-});
+const date = post.data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <BaseLayout title={post.data.title} description={post.data.description}>
-  <Hero eyebrow={fmt} title={post.data.title} lede={post.data.description} />
-  <Section seam={false}>
+  <Hero crumb={{ href: '/news', label: 'All news' }} eyebrow={date} title={post.data.title} lede={post.data.description} />
+  <Section first>
     <article class="prose"><Content /></article>
-    <p class="back"><a href="/news">&larr; All news</a></p>
+    <div class="btns"><a class="btn" href="/give/lantern-keeper">Become a Lantern Keeper</a><a class="btn btn--ghost" href="/news">All news</a></div>
   </Section>
 </BaseLayout>
-
-<style>
-  .prose { max-width: var(--measure); }
-  .prose :global(h2) { font-size: var(--step-2); margin-top: var(--space-md); }
-  .prose :global(ul) { margin-bottom: var(--space-sm); }
-  .back { margin-top: var(--space-lg); font-family: var(--font-display); font-weight: 600; }
-</style>
+<style>.prose :global(h2) { font-size: 1.625rem; margin-top: 16px; }</style>

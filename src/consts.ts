@@ -20,8 +20,10 @@ export const ORG = {
   social: {
     facebook: 'https://www.facebook.com/floridalanternproject/',
     instagram: 'https://www.instagram.com/floridalanternproject/',
-    givebutter: 'https://givebutter.com/floridalanternproject',
   },
+  /** Givebutter campaigns. Monthly and one-time are separate forms. */
+  giveMonthly: 'https://givebutter.com/lantern-keeper-85kbxv',
+  giveOnce: 'https://givebutter.com/flp-2026-general-icpnek',
   /**
    * Florida Ch. 496 solicitation disclosure.
    * TODO(sam): registration number still needed — it's on the annual renewal.
@@ -30,11 +32,6 @@ export const ORG = {
   flRegistrationNumber: 'CH#####',
 } as const;
 
-/** True while the Ch. 496 registration number is still a placeholder.
-  * Pages that exist to be verified must say "pending" rather than print a
-  * number that does not exist — a sponsor who cannot verify us walks. */
-export const FL_REG_PENDING = !/^CH\d+$/.test(ORG.flRegistrationNumber);
-
 /** Verified impact figures. Every one traceable — see docs/STORIES.md. */
 export const STATS = [
   { value: '50+', label: 'individuals and families assisted', note: 'Helene and Milton, 2024' },
@@ -42,42 +39,6 @@ export const STATS = [
   { value: '$0', label: 'operating budget that year', note: 'delivered entirely through partnerships' },
   { value: '20,000+', label: 'neighbors who came to the light show', note: 'raising ~$50,000 for local charities' },
 ] as const;
-
-/**
- * The present tense. This is the one thing on the site that goes stale.
- * Update `asOf` and the items whenever something changes — five minutes, one file.
- * An undated site reads as abandoned; a dated quiet period reads as honest.
- */
-export const NOW = {
-  asOf: 'October 2026',
-  lede:
-    'Florida has not taken a hurricane landfall in two seasons. That is good news, ' +
-    'and it is also the hardest season for an organization like ours. Here is what ' +
-    'we are doing in the quiet.',
-  items: [
-    {
-      title: 'Going back to 2024',
-      body:
-        'We are calling the families we helped during Helene and Milton to find out ' +
-        'what actually happened next — which repairs got finished, which claims are ' +
-        'still open two years later, and who is still under a tarp.',
-    },
-    {
-      title: 'Inspections, year-round',
-      body:
-        'Storm damage does not stop mattering when the season ends. Our inspections ' +
-        'run all year, for any Florida homeowner who needs their damage documented ' +
-        'properly by someone licensed to do it.',
-    },
-    {
-      title: 'Getting properly affiliated',
-      body:
-        'We are working through county emergency management and 211 so that when the ' +
-        'next storm comes we arrive as a coordinated responder with an assignment — ' +
-        'not as one more unaffiliated van in the way.',
-    },
-  ],
-} as const;
 
 /**
  * Active storm banner on the homepage. Off between storms.
@@ -94,10 +55,12 @@ export const STORM = {
   status: '',
 } as const;
 
+/** As filed with the State of Florida in the 2026 annual report. */
 export const BOARD = [
-  { name: 'Samuel Johnson', role: 'Director & President' },
-  { name: 'Dominic Schaefer', role: 'Director & Vice-President' },
-  { name: 'Sandra Jimenez', role: 'Director' },
+  { name: 'Samuel Johnson', role: 'President', slug: 'samuel-johnson' },
+  { name: 'Dominic Schaefer', role: 'Vice President', slug: 'dominic-schaefer' },
+  { name: 'Miqueias Torres de Almeida', role: 'Secretary', slug: 'miqueias-torres-de-almeida' },
+  { name: 'Sandra Jimenez', role: 'Director', slug: 'sandra-jimenez' },
 ] as const;
 
 export const NAV = [
@@ -155,3 +118,6 @@ export const FOOTER_NAV = [
     ],
   },
 ] as const;
+
+/** Page address as visitors see it. Builds report `/about.html` and `/index.html`. */
+export const cleanPath = (p: string) => p.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/';
