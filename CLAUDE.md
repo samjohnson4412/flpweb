@@ -46,8 +46,8 @@ These came out of the source material and should not be quietly reversed:
   account (outgrew a residential property, chose to change mission) is equally
   true and doesn't age badly.
 - **Publish unflattering numbers alongside good ones.** The site
-  says the gala raised $7,259, missed its goal and produced zero recurring
-  donors. Exception: Sam chose on 2026-12-31 not to publish what it cost.
+  says the gala raised $7,259 and missed its goal. Sam chose on 2026-12-31 not
+  to publish what it cost or that it produced no monthly donors.
 
 ## Images — read before adding any
 
