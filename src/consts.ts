@@ -133,7 +133,7 @@ export const GOOGLE_TAG = {
     /** Someone clicked through to a Givebutter donation page. */
     donate: '',
     /** Someone tapped the phone number or opened the help request form. */
-    help: '',
+    help: 'W_HbCNPJhtkdEIma5ZIB',
     /** Volunteer, partner or mailing-list form sent. Never the help form. */
     signup: 'ZhYuCLn5gdkdEIma5ZIB',
   },
