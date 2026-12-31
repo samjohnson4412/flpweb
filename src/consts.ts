@@ -128,13 +128,13 @@ export const cleanPath = (p: string) => p.replace(/(\/index)?\.html$/, '').repla
  * Goals > Conversions > Summary. See docs/AD-GRANTS.md.
  */
 export const GOOGLE_TAG = {
-  id: '',
+  id: 'AW-307842313',
   labels: {
     /** Someone clicked through to a Givebutter donation page. */
     donate: '',
     /** Someone tapped the phone number or opened the help request form. */
     help: '',
     /** Volunteer, partner or mailing-list form sent. Never the help form. */
-    signup: '',
+    signup: 'ZhYuCLn5gdkdEIma5ZIB',
   },
 } as { id: string; labels: Record<'donate' | 'help' | 'signup', string> };
