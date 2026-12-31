@@ -14,7 +14,7 @@ Tampa Mayor Jane Castor also recorded a message recognizing grassroots disaster 
 
 Forty-nine supporters gave $7,259, and 46 Florida businesses donated goods, experiences, and services to the silent auction.
 
-The evening cost about $9,000 to put on, so it did not cover its costs or reach its fundraising goal. We also asked guests to become monthly donors, and no one signed up. We are grateful to everyone who supported our first gala and helped bring it together.
+The event did not reach its fundraising goal. We also asked guests to become monthly donors, and no one signed up. We are grateful to everyone who supported our first gala and helped bring it together.
 
 ## What happens next
 

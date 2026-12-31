@@ -45,8 +45,9 @@ These came out of the source material and should not be quietly reversed:
 - **Don't blame a neighbor for the light show ending.** The business plan's
   account (outgrew a residential property, chose to change mission) is equally
   true and doesn't age badly.
-- **Publish unflattering numbers alongside good ones.** The gala raised $7,259
-  against a $9,000 cost and produced zero recurring donors; the site says so.
+- **Publish unflattering numbers alongside good ones.** The site
+  says the gala raised $7,259, missed its goal and produced zero recurring
+  donors. Exception: Sam chose on 2026-12-31 not to publish what it cost.
 
 ## Images — read before adding any
 
