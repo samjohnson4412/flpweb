@@ -131,7 +131,7 @@ export const GOOGLE_TAG = {
   id: 'AW-307842313',
   labels: {
     /** Someone clicked through to a Givebutter donation page. */
-    donate: '',
+    donate: 'UZD-CJbdhNkdEIma5ZIB',
     /** Someone tapped the phone number or opened the help request form. */
     help: 'W_HbCNPJhtkdEIma5ZIB',
     /** Volunteer, partner or mailing-list form sent. Never the help form. */
