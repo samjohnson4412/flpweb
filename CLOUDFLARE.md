@@ -1,5 +1,8 @@
 # Deploying to Cloudflare Workers
 
+**Live since 2026-12-31**, in FLP's own Cloudflare account. The first-deploy and
+cutover steps below are kept as a record.
+
 ## Build settings (Workers Builds)
 
 Cloudflare now routes new Git-connected projects through **Workers**, not

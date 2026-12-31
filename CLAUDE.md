@@ -2,24 +2,17 @@
 
 ## Where the live site is
 
-**`floridalanternproject.org` is served by Framer, not by this repo.** This repo
-is the replacement site and is not live until the domain is cut over
-(`CLOUDFLARE.md`). Pushing here, `main` included, changes nothing visitors see.
-
-- A request to change "the site" usually means the live one: edit the Framer
-  project "Florida Lantern Project" and publish it there.
-- This repo was matched to the live copy on 2026-12-30, with corrections. Later
-  Framer edits won't be here; check Framer before relying on a match.
-
-Delete this section at cutover.
+**This repo is the live site.** `floridalanternproject.org` moved off Framer on
+2026-12-31. A push to `main` builds on Cloudflare (FLP's own account, Worker
+`flpweb`) and is public within a couple of minutes. The Framer project is only a
+short-term fallback; don't edit it.
 
 ## Branches
 
 **Push only to `claude/loving-albattani-qulm7g`.**
 
 Do not push to `main` unless Sam asks for it in that session. `main` is the
-production branch for the Cloudflare build of this repo, which becomes the live
-site at cutover, and Sam controls when it moves.
+live site, and Sam controls when it moves.
 
 `main` will therefore fall behind this branch during normal work. That is
 expected, not drift to be helpfully corrected.

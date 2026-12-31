@@ -1,8 +1,8 @@
 # Florida Lantern Project — website
 
-The replacement for the Framer site at floridalanternproject.org: Astro pages
-plus one small Cloudflare Worker that emails the forms. Not live yet; see
-[`CLOUDFLARE.md`](CLOUDFLARE.md).
+The live site at floridalanternproject.org: Astro pages plus one small
+Cloudflare Worker that emails the forms. Pushing to `main` publishes it. Setup
+notes are in [`CLOUDFLARE.md`](CLOUDFLARE.md).
 
 ```bash
 npm install

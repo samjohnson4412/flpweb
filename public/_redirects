@@ -22,10 +22,9 @@
 /blog/hurricane-melissa-drive /response/melissa-2025   301
 /blog/jamaica-schools        /response/melissa-2025    301
 
-# The blog became News
+# The blog became News. List posts one by one: on Cloudflare a # overrides the specific ones, whatever the order.
 /blog                        /news                     301
 /blog/beacons-of-hope-2025-results /news/2025-beacons-of-hope-results 301
-/blog/*                      /news                     301
 
 # Gala
 /gala                        /events/beacons-of-hope   301
