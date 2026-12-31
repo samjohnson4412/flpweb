@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import photo from '../../assets/photos/flood-damage-interior.jpg';
 import { ORG } from '../../consts';
 ---
-<BaseLayout title="Get Help" description="Emergency lodging, evacuation help, damage documentation, cleanup, and aid navigation for Florida families — before, during, and after a disaster.">
+<BaseLayout title="Hurricane Help in Tampa Bay" description="Need help with a hurricane in Tampa Bay? Evacuating with pets, getting out without a car, documenting roof damage, cleanup, and FEMA or SBA paperwork.">
   <Hero eyebrow="Get Help" title="Tell us where you are in the storm" lede="Our services are organized around when you need them, not around how we’re structured internally." image={photo} />
   <Section first>
     <div class="callout"><Icon name="warning" size={24} /><p><strong>If you are in immediate danger, call 911.</strong> We are not an emergency service. For urgent needs during an active storm, contact your city or county emergency hotline first.</p></div>
@@ -17,7 +17,15 @@ import { ORG } from '../../consts';
       <Card icon="house-line" tag="Recover" title="After a storm" href="/help/recover" cta="Start recovering"><p>Wellness checks, roof and property documentation, emergency repairs, debris removal, family stability support, and aid navigation.</p></Card>
     </div>
   </Section>
-  <Section tone="paper" eyebrow="Contact" title="How to reach us">
+  <Section tone="paper" eyebrow="Guides" title="Find answers to one question">
+    <div class="grid grid--4">
+      <Card icon="paw-print" title="Evacuating with pets" href="/help/pet-friendly-evacuation" cta="Read"><p>Shelters, hotels, and what to pack.</p></Card>
+      <Card icon="car" title="Evacuating without a car" href="/help/evacuate-without-a-car" cta="Read"><p>Free buses, who to call, and when.</p></Card>
+      <Card icon="drone" title="Documenting roof damage" href="/help/roof-damage" cta="Read"><p>What to photograph, and how we can help.</p></Card>
+      <Card icon="hand-coins" title="SBA loans for homeowners" href="/help/sba-disaster-loans" cta="Read"><p>They aren’t only for businesses.</p></Card>
+    </div>
+  </Section>
+  <Section eyebrow="Contact" title="How to reach us">
     <div class="prose lede"><p>The fastest way to request help is through the form. It goes directly to the people handling assistance requests and is easier for us to track than a social media message.</p></div>
     <div class="btns"><a class="btn" href="/help/request">Request assistance</a><a class="btn btn--ghost" href={`tel:${ORG.phoneHref}`}>Call {ORG.phone}</a></div>
   </Section>

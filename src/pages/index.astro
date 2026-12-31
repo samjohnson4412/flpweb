@@ -12,10 +12,10 @@ import photo from '../assets/photos/roof-inspection-drone.jpg';
 import { STATS, STORM } from '../consts';
 const values = [['users-three', 'Family first'], ['handshake', 'Community-led'], ['scissors', 'Red tape free'], ['magnifying-glass', 'Transparent'], ['lightbulb', 'Innovative']];
 ---
-<BaseLayout title="Florida Lantern Project — No family should face disaster alone" description="A Tampa 501(c)(3) helping Florida families before, during, and after a storm: pet-friendly emergency lodging, damage documentation, cleanup, and help with FEMA and SBA aid.">
+<BaseLayout title="Hurricane Relief in Tampa Bay" description="A Tampa nonprofit helping Florida families before, during, and after a hurricane: pet-friendly evacuation, damage documentation, cleanup, and FEMA and SBA help.">
   {STORM.active && <StormAlert />}
   <header class="home on-navy">
-    <Picture src={photo} alt="" formats={['webp']} widths={[640, 1200, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="bg" />
+    <Picture src={photo} alt="" formats={['webp']} widths={[480, 800, 1200, 2000]} quality={45} sizes="100vw" loading="eager" fetchpriority="high" class="bg" />
     <div class="wrap">
       <p class="eyebrow">Florida Lantern Project · Tampa Bay</p>
       <h1>No family should face disaster alone</h1>

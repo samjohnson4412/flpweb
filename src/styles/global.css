@@ -34,7 +34,7 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
 .prose { display: grid; gap: 14px; max-width: var(--measure); }
 .prose.lede, .lede { font-size: var(--lede); line-height: 1.55; }
 .prose.lede { gap: 16px; }
-.prose ul { display: grid; gap: 6px; }
+.prose ul, .prose ol { display: grid; gap: 8px; }
 .small { font-size: var(--small); line-height: 1.5; color: var(--ink-muted); }
 .on-navy .prose, .on-navy .lede { color: var(--on-dark-muted); }
 

@@ -1,0 +1,26 @@
+---
+import { GOOGLE_TAG, cleanPath } from '../consts';
+/**
+ * Counts results for the Ad Grant and nothing more: no remarketing, no
+ * personalized ads, nothing anyone types. It never loads on the help request
+ * form, where people describe their emergencies.
+ */
+const on = GOOGLE_TAG.id && cleanPath(Astro.url.pathname) !== '/help/request';
+---
+{on && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG.id}`}></script>}
+{on && (
+  <script is:inline define:vars={{ id: GOOGLE_TAG.id, labels: GOOGLE_TAG.labels }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'denied' });
+    gtag('js', new Date());
+    gtag('config', id, { allow_ad_personalization_signals: false });
+    const count = (k) => labels[k] && gtag('event', 'conversion', { send_to: `${id}/${labels[k]}`, transport_type: 'beacon' });
+    addEventListener('click', (e) => {
+      const href = e.target.closest?.('a')?.getAttribute('href') ?? '';
+      if (href.startsWith('https://givebutter.com/')) count('donate');
+      else if (href.startsWith('tel:') || href === '/help/request') count('help');
+    });
+    addEventListener('form-sent', () => count('signup'));
+  </script>
+)}

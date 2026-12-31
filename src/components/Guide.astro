@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import { ORG } from '../consts';
+/** One question, answered. Official rules change: re-check every guide each May
+ *  and update `checked`. */
+interface Props { title: string; description: string; eyebrow: string; heading: string; lede: string; checked: string; ask: string; button?: string }
+const { title, description, eyebrow, heading, lede, checked, ask, button = 'Request assistance' } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <Hero crumb={{ href: '/help', label: 'Get Help' }} eyebrow={eyebrow} title={heading} lede={lede} />
+  <Section first>
+    <div class="callout guide"><Icon name="warning" size={24} /><p><strong>If you are in immediate danger, call 911.</strong> Follow evacuation orders from your county.</p></div>
+    <article class="prose guide"><slot /></article>
+    <p class="note">Checked {checked}. Rules, phone numbers, and deadlines change, so confirm with the official source before you rely on them. The Florida Lantern Project is an independent nonprofit, not a government agency.</p>
+  </Section>
+  <Section tone="navy" title="Need a person to help?">
+    <div class="prose lede"><p>{ask}</p></div>
+    <div class="btns"><a class="btn" href="/help/request">{button}</a><a class="btn btn--ghost" href={`tel:${ORG.phoneHref}`}>Call {ORG.phone}</a></div>
+  </Section>
+</BaseLayout>
+<style>
+  .guide { max-width: 760px; }
+  .prose :global(h2) { font-size: 1.625rem; margin-top: 22px; }
+  .prose :global(h3) { margin-top: 8px; }
+</style>

@@ -79,6 +79,7 @@ const def: FormDef = FORMS[form];
         const done = form.nextElementSibling as HTMLElement;
         form.hidden = true;
         done.hidden = false;
+        dispatchEvent(new Event('form-sent'));
         done.focus();
       } catch {
         fail(fallback);

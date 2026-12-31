@@ -121,3 +121,20 @@ export const FOOTER_NAV = [
 
 /** Page address as visitors see it. Builds report `/about.html` and `/index.html`. */
 export const cleanPath = (p: string) => p.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/';
+
+/**
+ * Google Ads tag, needed to count results for the Ad Grant. Off while `id` is
+ * empty. Paste the id (AW-…) and each conversion's label from Google Ads, under
+ * Goals > Conversions > Summary. See docs/AD-GRANTS.md.
+ */
+export const GOOGLE_TAG = {
+  id: '',
+  labels: {
+    /** Someone clicked through to a Givebutter donation page. */
+    donate: '',
+    /** Someone tapped the phone number or opened the help request form. */
+    help: '',
+    /** Volunteer, partner or mailing-list form sent. Never the help form. */
+    signup: '',
+  },
+} as { id: string; labels: Record<'donate' | 'help' | 'signup', string> };

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import { ORG } from '../consts';
+import { GOOGLE_TAG, ORG } from '../consts';
 /* Ported from the Framer site. Changed at the move: services FLP no longer sells
    were removed, and the tools this site uses were added. */
 ---
@@ -119,6 +119,15 @@ import { ORG } from '../consts';
         preview images come from YouTube’s servers. We are not responsible for the
         content or privacy practices of those sites.
       </p>
+
+      {GOOGLE_TAG.id && (
+        <p>
+          We run Google search ads through a nonprofit grant. Google sets a cookie
+          that tells us when someone who clicked an ad goes on to call, donate, or
+          sign up. We turn off ad personalization, we never send Google what you type
+          into a form, and this does not run on our assistance request page.
+        </p>
+      )}
 
       <h2>8. Fundraising</h2>
       <p>

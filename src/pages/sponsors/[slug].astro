@@ -12,7 +12,7 @@ export function getStaticPaths() {
 interface Props { sponsor: Sponsor; others: Sponsor[] }
 const { sponsor, others } = Astro.props;
 ---
-<BaseLayout title={sponsor.name} description={`${sponsor.name} supported the Florida Lantern Project. ${sponsor.gift}.`}>
+<BaseLayout title={sponsor.name} description={`${sponsor.name} supported the Florida Lantern Project. ${sponsor.gift}.`} noindex>
   <Hero crumb={{ href: '/sponsors', label: 'All sponsors' }} eyebrow="Sponsor" title={sponsor.name} lede={sponsor.gift} />
   <Section first eyebrow="Thank you" title="Why this mattered">
     <div class="prose">
